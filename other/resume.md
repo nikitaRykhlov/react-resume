@@ -6,11 +6,7 @@ Search, Recommendations & Personalization · E-commerce & B2B Commerce · Workfl
 
 ## About
 
-Software engineer with 7+ years of software development experience, including work at large technology companies, combining hands-on backend and frontend development with technical leadership.
-
-I design and maintain high-load distributed systems with a focus on performance, reliability and fault tolerance, building scalable, flexible architectures that are easy to support and evolve.
-
-I take an AI-native approach, guiding agents from design through implementation and validation while owning architecture, code quality, production reliability and end-to-end delivery.
+Senior Backend Engineer and Tech Lead with 7+ years of experience, specializing in Go and high-load distributed systems. My experience spans search, recommendations and personalization, e-commerce and B2B, development of low-code workflow automation platforms, as well as infrastructure and platform engineering. I combine hands-on development with technical leadership, from architecture design to operating and evolving services in production. I take an AI-native approach to software development, orchestrating agents through design, implementation and validation while retaining responsibility for technical decisions and the quality of the outcome.
 
 ## Top Skills
 

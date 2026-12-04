@@ -117,9 +117,7 @@ const en: Content = {
   about: {
     title: 'I build systems meant to last.',
     paras: [
-      "Software engineer with 7+ years of software development experience, including work at large technology companies, combining hands-on backend and frontend development with technical leadership.",
-      "I design and maintain high-load distributed systems with a focus on performance, reliability and fault tolerance, building scalable, flexible architectures that are easy to support and evolve.",
-      "I take an AI-native approach, guiding agents from design through implementation and validation while owning architecture, code quality, production reliability and end-to-end delivery.",
+      "Senior Backend Engineer and Tech Lead with 7+ years of experience, specializing in Go and high-load distributed systems. My experience spans search, recommendations and personalization, e-commerce and B2B, development of low-code workflow automation platforms, as well as infrastructure and platform engineering. I combine hands-on development with technical leadership, from architecture design to operating and evolving services in production. I take an AI-native approach to software development, orchestrating agents through design, implementation and validation while retaining responsibility for technical decisions and the quality of the outcome.",
     ],
   },
   metrics: [
@@ -321,9 +319,7 @@ const ru: Content = {
   about: {
     title: 'Создаю системы, которые живут долго.',
     paras: [
-      "Инженер с опытом более 7 лет в разработке ПО, включая работу в крупных технологических компаниях: совмещаю личную backend- и frontend-разработку с техническим лидерством.",
-      "Проектирую и поддерживаю высоконагруженные распределённые системы с акцентом на производительность, надёжность и отказоустойчивость; создаю масштабируемые, гибкие архитектуры, которые удобно поддерживать и развивать.",
-      "Использую AI-native подход: выстраиваю работу агентов от проектирования до реализации и проверки, отвечая за архитектуру, качество кода, надёжность в production и доставку результата.",
+      "Senior Backend Engineer и Tech Lead с опытом более 7 лет, специализирующийся на Go и высоконагруженных распределённых системах. Опыт охватывает поиск, рекомендации и персонализацию, электронную коммерцию и B2B, разработку low-code платформ автоматизации бизнес-процессов, а также инфраструктуру и платформенную инженерию. Совмещаю непосредственную разработку с техническим лидерством — от проектирования архитектуры до эксплуатации и развития сервисов в production. Применяю AI-native подход к разработке: организую работу агентов на этапах проектирования, реализации и проверки, сохраняя ответственность за технические решения и качество результата.",
     ],
   },
   metrics: [
