@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "resume-formatter": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "6aa8bf91f5e3273ab313bbc213634bf9a7b59a8b86bc2f11298836d1059a303f",
+      "skillPath": "skills/resume-formatter/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "resume-section-builder": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "33dc62e1f6b0f966f27080a19131ffef7e39eebba621ce3256ec9939485fb907",
+      "skillPath": "skills/resume-section-builder/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    },
+    "tech-resume-optimizer": {
+      "commit": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+      "computedHash": "b629fc5487680f1abfeb0721d3ccc34b0784470a2fa941313795fc94a76723cd",
+      "skillPath": "skills/tech-resume-optimizer/SKILL.md",
+      "source": "Paramchoudhary/ResumeSkills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
