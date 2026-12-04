@@ -579,7 +579,10 @@ const css = `
   .domains{margin-bottom:4pt;color:#333}
   .contacts{margin:6pt 0;font-size:10pt;color:#333}
   .contacts p{margin:0;line-height:1.15}
-  .contact-email{white-space:nowrap}
+  /* Keep the email at the previously verified 10.5pt size, independent of the
+     smaller contact metadata. PDFKit split the underscore at 10pt. */
+  .contacts .contact-email{white-space:nowrap;font-size:10.5pt;color:#000;
+    font-weight:normal;font-style:normal;line-height:1.15}
   .job{margin-bottom:16pt}
   .job__heading{break-inside:avoid;break-after:avoid}
   .job__co{font-weight:bold;font-size:13.5pt;line-height:1.15;margin:0 0 4pt}
@@ -590,6 +593,8 @@ const css = `
   .block__label{font-size:10.5pt;font-weight:bold;margin:0 0 4pt;break-after:avoid}
   ul{list-style:none;padding:0;margin:0}
   li{margin:0 0 4pt;padding-left:8pt;text-indent:-8pt;break-inside:avoid;orphans:3;widows:3}
+  /* A continuation should contain at least two bullets, not a single orphan. */
+  li:nth-last-child(2){break-after:avoid}
   .stack{font-size:10pt;line-height:1.3;color:#444;margin:8pt 0 0 8pt;break-inside:avoid;break-before:avoid}
   .project{margin:9pt 0 0 8pt}
   .project .stack{margin-left:0}
@@ -598,20 +603,21 @@ const css = `
   .row__title{font-weight:bold}
   .row__sub,.row__text,.row__tags{margin-top:3pt}
   .row__date,.row__sub,.row__tags{font-size:10pt;color:#444}
-  .skill__row{margin-bottom:6pt;break-inside:avoid}
+  .skill__row{margin-bottom:4pt;break-inside:avoid}
   /* Keep the heading with its paragraph, but allow links to continue on the next
      page instead of moving the whole section and leaving a large empty area. */
   .brand{break-inside:auto}
   .brand p{break-inside:avoid}
   .compound{white-space:nowrap}
-  .brand__links p{margin:0 0 3pt}
+  .brand__links p{margin:0 0 1pt;line-height:1.2}
+  .brand__links p:nth-last-child(2){break-after:avoid}
 `;
 
 // --------------------------------------------------------------------- render
 function list(label, items) {
   if (!items || !items.length) return '';
   // Keep short project groups together; let long groups flow to avoid large gaps.
-  const compact = items.length <= 2 && items.join(' ').length <= 900;
+  const compact = items.length <= 3 && items.join(' ').length <= 900;
   return `<div class="block${compact ? ' block--compact' : ''}"><div class="block__label">${label}</div><ul>${
     items.map((i) => `<li>- ${inline(i)}</li>`).join('')}</ul></div>`;
 }
