@@ -1,11 +1,11 @@
 // Generates print-ready CV PDFs (EN + RU) into public/cv/.
 //
 // Content is the full résumé (richer than the site copy): every job carries
-// Key Achievements, Responsibilities and Technical Contributions. A "Key Learnings"
+// project groups referencing Key Achievements, Responsibilities and Technical Contributions. A "Key Learnings"
 // block was dropped — it added length without keywords an ATS can match.
 //
 // Plain, single-column layout: black Arial text, full-width dates and contacts,
-// literal list markers, visible contact URLs, no decorative layout or ligatures.
+// literal list markers, visible contact URLs, restrained metric emphasis, no columns or ligatures.
 // Text extraction still needs verification; no layout guarantees every ATS parser.
 // Rendered from a styled HTML template via the system Chrome in headless mode —
 // no Puppeteer/Chromium download. Run with: npm run cv
@@ -49,14 +49,14 @@ function keepCompoundsTogether(html) {
   )).join('');
 }
 
-// Keep body text in ordinary text runs without inline font changes.
+// Use restrained emphasis for metrics; keep ordinary text and literal characters.
 // Escape all source text before interpreting the supported link markup.
 function inline(s) {
   return keepCompoundsTogether(String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, '$1'));
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'));
 }
 
 // ---------------------------------------------------------------- shared data
@@ -83,9 +83,9 @@ const en = {
     skills: 'Skills', awards: 'Honors & Awards', brand: 'Personal Brand', stack: 'Stack',
   },
   about: [
-    'Over 7 years of software development experience across search, recommendations and personalization, e-commerce and B2B commerce, workflow automation and low-code platforms, as well as internal engineering platforms and infrastructure. My expertise lies in designing and maintaining high-load distributed systems, where performance, reliability and fault tolerance are essential under intense workloads. I emphasize architectures that are not only scalable and flexible but also easy to support and evolve over time. I take an AI-native approach to software development, guiding AI agents from design through implementation and validation while owning architecture, code quality, and production reliability.',
-    'Throughout my career I’ve worked in large technology companies known for their rigorous standards, which helped me develop a strategic mindset and the ability to craft long-lasting, efficient solutions. In addition to back-end development, I have hands-on experience in front-end technologies, allowing me to approach projects from a full-stack perspective.',
-    'I enjoy sharing knowledge and best practices, which is why I actively maintain and develop a technical blog. When entrusted with a task, I take full ownership and ensure timely delivery with high efficiency and quality, regardless of the project’s scope or audience.',
+    "Software engineer with 7+ years of software development experience, including work at large technology companies, combining hands-on backend and frontend development with technical leadership.",
+    "I design and maintain high-load distributed systems with a focus on performance, reliability and fault tolerance, building scalable, flexible architectures that are easy to support and evolve.",
+    "I take an AI-native approach, guiding agents from design through implementation and validation while owning architecture, code quality, production reliability and end-to-end delivery.",
   ],
   topSkills: ['Go (Golang)', 'PostgreSQL', 'Kafka', 'Redis', 'S3', 'Kubernetes', 'Elasticsearch', 'Software Architecture', 'Scalability', 'Microservices', 'High Availability', 'Distributed Systems'],
   experience: [
@@ -94,10 +94,10 @@ const en = {
       role: 'Tech Lead / Feature Lead, Senior Backend Developer', period: 'Jul 2025 — Present',
       location: 'Abu Dhabi, UAE — Remote', team: '7 people',
       achievements: [
-        "Built a universal blender combining organic and advertising items/merchants into a ranked feed, with template-based source mixing, cross-window deduplication and caching for faster responses. Increased advertising coverage across product screens from **24.3% to 88.1%**.",
-        "Accelerated catalog update delivery to users from **13–16 hours to 2 hours** (an **~87% reduction**) by decoupling pipeline stages and building a dedicated delivery orchestrator.",
-        "Raised successful delivery-process runs from **73.12% to 95.6%** by adding dynamic validation rules and dry-run validation.",
-        "Built a process- and system-state monitoring tool, cutting incident detection time from **30–60 minutes to 1–15 minutes**.",
+        "Built a universal blender combining organic and advertising items/merchants into a ranked feed, with template-based source mixing, cross-window deduplication and caching for faster responses. Increased advertising coverage across product screens from **24.3%** to **88.1%**.",
+        "Accelerated catalog update delivery to users from **13–16** hours to **2** hours (an **~87%** reduction) by decoupling pipeline stages and building a dedicated delivery orchestrator.",
+        "Raised successful delivery-process runs from **73.12%** to **95.6%** by adding dynamic validation rules and dry-run validation.",
+        "Built a process- and system-state monitoring tool, cutting incident detection time from **30–60** minutes to **1–15** minutes.",
         "Partnered with the ML team to implement dynamic, contract-based loading of product, user and merchant embeddings, plus loading and indexing of multiple CTR-model versions from GCS. Enabled comparison and switching within experiments without code releases, reducing new ML-experiment setup time by **~71%**.",
         "Implemented incremental user-embedding refresh instead of full reindexing, lowering embedding update cost by **~63%**.",
         "Country-based filtering per shard reduced average search latency by **~38%** and documents scanned per query by **~55%**, while maintaining **99.95%** Elasticsearch cluster availability throughout the migration.",
@@ -127,7 +127,7 @@ const en = {
         "Extracted B2B logic from a Ruby/Rails monolith into Golang microservices with PostgreSQL and Kafka, applying Event Storming and Domain-Driven Design (DDD). Reduced deployment times by **34.5%** and bug rates by **20.4%** by decoupling B2C/B2B workflows and improving modularity.",
         "Delivered an admin workflow for creating wholesale orders on behalf of B2B customers, using Redis caching and S3 storage, contributing to **427%** B2B sales growth within six months.",
         "Built a loyalty program with tiered rewards, personalized offers and gRPC inter-service communication, improving client retention by **21.8%**.",
-        "Maintained **99.9% uptime** through Kubernetes container orchestration, fault tolerance and proactive monitoring.",
+        "Maintained **99.9%** uptime through Kubernetes container orchestration, fault tolerance and proactive monitoring.",
       ],
       responsibilities: [
         "Acted as feature lead for assisted B2B ordering: gathered requirements and developed a workflow with custom wholesale prices and mandatory supervisor approval through the Jira API, replacing managers logging into customer accounts.",
@@ -146,7 +146,7 @@ const en = {
       location: 'Tbilisi, Georgia — Remote', team: '6 people',
       achievements: [
         "Identified backend bottlenecks and optimized document generation, reducing processing time by **25.5%** and improving operational efficiency.",
-        "Achieved **97% test coverage** using TDD with unit, integration and end-to-end tests, reducing runtime errors, improving stability and maintainability, and limiting technical debt.",
+        "Achieved **97%** test coverage using TDD with unit, integration and end-to-end tests, reducing runtime errors, improving stability and maintainability, and limiting technical debt.",
         "Delivered responsive Angular interfaces integrated with the backend: a low-code process-editor block for document generation and a client component for retrieving and viewing results, improving document-workflow usability.",
       ],
       responsibilities: [
@@ -291,9 +291,9 @@ const ru = {
     skills: 'Навыки', awards: 'Награды и достижения', brand: 'Личный бренд', stack: 'Стек',
   },
   about: [
-    'Более 7 лет опыта в разработке ПО в области поиска, рекомендаций и персонализации, электронной и B2B-коммерции, автоматизации бизнес-процессов, low-code-платформ, а также внутренних инженерных платформ и инфраструктуры. Моя экспертиза — проектирование и поддержка высоконагруженных распределённых систем, где под интенсивными нагрузками критичны производительность, надёжность и отказоустойчивость. Делаю акцент на архитектурах, которые масштабируемы и гибки, но при этом легко поддерживаются и развиваются. Использую AI-native подход к разработке: выстраиваю работу AI-агентов от проектирования до проверки реализации, отвечая за архитектуру, качество кода и надёжность решений в production.',
-    'На протяжении карьеры я работал в крупных технологических компаниях с высокими стандартами, что помогло развить стратегическое мышление и способность создавать долговечные, эффективные решения. Помимо backend-разработки, у меня есть практический опыт во frontend, что позволяет подходить к проектам с full-stack перспективы.',
-    'Мне нравится делиться знаниями и лучшими практиками, поэтому я активно веду технический блог. Когда мне поручают задачу, я беру на себя полную ответственность и обеспечиваю своевременную доставку с высокой эффективностью и качеством, независимо от масштаба проекта.',
+    "Инженер с опытом более 7 лет в разработке ПО, включая работу в крупных технологических компаниях: совмещаю личную backend- и frontend-разработку с техническим лидерством.",
+    "Проектирую и поддерживаю высоконагруженные распределённые системы с акцентом на производительность, надёжность и отказоустойчивость; создаю масштабируемые, гибкие архитектуры, которые удобно поддерживать и развивать.",
+    "Использую AI-native подход: выстраиваю работу агентов от проектирования до реализации и проверки, отвечая за архитектуру, качество кода, надёжность в production и доставку результата.",
   ],
   topSkills: ['Go (Golang)', 'PostgreSQL', 'Kafka', 'Redis', 'S3', 'Kubernetes', 'Elasticsearch', 'Software Architecture', 'Scalability', 'Microservices', 'High Availability', 'Distributed Systems'],
   experience: [
@@ -302,10 +302,10 @@ const ru = {
       role: 'Tech Lead / Feature Lead, Senior Backend Developer', period: 'Июл 2025 — наст. время',
       location: 'Абу-Даби, ОАЭ — Удалённо', team: '7 человек',
       achievements: [
-        "Разработал универсальный блендер товаров и мерчантов из органических и рекламных источников в единую ранжированную выдачу: шаблонное смешивание, устранение повторов между окнами выдачи и кэширование для быстрого ответа. Повысил покрытие рекламой экранов продукта с **24.3% до 88.1%**.",
-        "Ускорил доставку обновлений каталога пользователям с **13–16 часов до 2 часов** (на **~87%**), разделив этапы пайплайна и разработав отдельный оркестратор доставки.",
-        "Увеличил долю успешных запусков процесса доставки с **73.12% до 95.6%**, добавив динамические правила валидации и dry-run проверки.",
-        "Разработал инструмент мониторинга состояния процессов и системы, сократив время обнаружения инцидентов с **30–60 минут до 1–15 минут**.",
+        "Разработал универсальный блендер товаров и мерчантов из органических и рекламных источников в единую ранжированную выдачу: шаблонное смешивание, устранение повторов между окнами выдачи и кэширование для быстрого ответа. Повысил покрытие рекламой экранов продукта с **24.3%** до **88.1%**.",
+        "Ускорил доставку обновлений каталога пользователям с **13–16** часов до **2** часов (на **~87%**), разделив этапы пайплайна и разработав отдельный оркестратор доставки.",
+        "Увеличил долю успешных запусков процесса доставки с **73.12%** до **95.6%**, добавив динамические правила валидации и dry-run проверки.",
+        "Разработал инструмент мониторинга состояния процессов и системы, сократив время обнаружения инцидентов с **30–60** минут до **1–15** минут.",
         "Совместно с ML-командой реализовал динамическую загрузку по контракту эмбеддингов товаров, пользователей и мерчантов, а также загрузку и индексацию нескольких версий CTR-моделей из GCS. Это позволило сравнивать и переключать версии в экспериментах без релизов кода и сократило время подготовки нового ML-эксперимента на **~71%**.",
         "Реализовал инкрементальное обновление пользовательских эмбеддингов вместо полного переиндексирования, снизив стоимость обновления на **~63%**.",
         "Пошардовая фильтрация по странам снизила среднюю задержку поиска на **~38%** и число сканируемых документов на запрос на **~55%**; доступность кластера Elasticsearch во время миграции составила **99.95%**.",
@@ -335,7 +335,7 @@ const ru = {
         "Выделил B2B-логику из Ruby/Rails-монолита в микросервисы на Golang с PostgreSQL и Kafka, применяя Event Storming и Domain-Driven Design (DDD). Сократил время деплоя на **34.5%** и количество ошибок на **20.4%**, разделив B2C/B2B-сценарии и улучшив модульность.",
         "Разработал процесс создания оптовых заказов за B2B-клиентов через админку с кэшированием в Redis и хранением данных в S3, внеся вклад в рост B2B-продаж на **427%** за шесть месяцев.",
         "Разработал программу лояльности с уровнями вознаграждений, персонализированными предложениями и gRPC-взаимодействием сервисов, повысив удержание клиентов на **21.8%**.",
-        "Поддерживал **99.9% аптайма** за счёт оркестрации контейнеров в Kubernetes, обеспечения отказоустойчивости и проактивного мониторинга.",
+        "Поддерживал **99.9%** аптайма за счёт оркестрации контейнеров в Kubernetes, обеспечения отказоустойчивости и проактивного мониторинга.",
       ],
       responsibilities: [
         "Выступал feature lead процесса B2B-заказов за клиента: собрал требования и разработал решение с индивидуальными оптовыми ценами и обязательным согласованием руководителем через Jira API вместо входа менеджеров в клиентские аккаунты.",
@@ -354,7 +354,7 @@ const ru = {
       location: 'Тбилиси, Грузия — Удалённо', team: '6 человек',
       achievements: [
         "Выявил узкие места backend и оптимизировал генерацию документов, сократив время обработки на **25.5%** и повысив операционную эффективность.",
-        "Достиг **97% покрытия тестами**, применяя TDD с unit-, интеграционными и end-to-end тестами: снизил количество runtime-ошибок, повысил стабильность и сопровождаемость, ограничил рост технического долга.",
+        "Достиг **97%** покрытия тестами, применяя TDD с unit-, интеграционными и end-to-end тестами: снизил количество runtime-ошибок, повысил стабильность и сопровождаемость, ограничил рост технического долга.",
         "Разработал отзывчивые Angular-интерфейсы с backend-интеграцией: блок low-code редактора для генерации документов и клиентский компонент получения и просмотра результатов, улучшив удобство автоматизации документооборота.",
       ],
       responsibilities: [
@@ -486,6 +486,82 @@ const ru = {
   },
 };
 
+// Presentation-only grouping: every experience bullet must be used exactly once.
+const experienceGroups = {
+  "Tabby": [
+    ["Catalog pipeline", "Каталожный пайплайн", ["r0", "c0", "a1", "a2"]],
+    ["Search, recommendations & blending", "Поиск, рекомендации и смешивание выдачи", ["r1", "a0", "c2", "c3"]],
+    ["Elasticsearch geo-sharding", "Geo-sharding Elasticsearch", ["r2", "a6"]],
+    ["ML experiments & data delivery", "ML-эксперименты и доставка данных", ["a4", "a5", "c5"]],
+    ["Configuration platform", "Платформа управления конфигурациями", ["c1"]],
+    ["Reliability & team development", "Надёжность и развитие команды", ["a3", "c4", "r3"]],
+    ["AI-native development", "AI-native разработка", ["c6"]],
+  ],
+  "Kuper": [
+    ["Assisted B2B ordering", "B2B-заказы за клиента", ["r0", "a1"]],
+    ["Monolith decomposition", "Декомпозиция монолита", ["a0", "c0"]],
+    ["Loyalty program", "Программа лояльности", ["a2"]],
+    ["Reliability, delivery & team", "Надёжность, разработка и команда", ["a3", "r1", "c1", "c2"]],
+  ],
+  "ELMA365": [
+    ["Low-code platform", "Low-code-платформа", ["r0"]],
+    ["Document generation", "Генерация документов", ["r1", "a2", "a0"]],
+    ["Quality & mentoring", "Качество и менторство", ["a1", "r2"]],
+    ["Infrastructure & delivery", "Инфраструктура и доставка", ["c0", "c1", "c2"]],
+  ],
+  "Rainbowsoft": [
+    ["Robotics SDK", "SDK для робототехники", ["a0"]],
+    ["Remote device control", "Удалённое управление устройствами", ["a1", "a2"]],
+    ["SPECTR & RepkaPi", "SPECTR и RepkaPi", ["a3", "a4"]],
+    ["Engineering practices", "Инженерные практики", ["c0", "c1"]],
+  ],
+};
+const skillGroups = [
+  ["Areas of Expertise", "Области экспертизы", [0]],
+  ["Languages", "Языки", [1]],
+  ["Programming & Web", "Языки программирования и веб", [2, 3, 4]],
+  ["Databases & Data Engineering", "Хранилища и проектирование БД", [5, 7]],
+  ["Search & Data Pipelines", "Поиск и пайплайны данных", [6, 9]],
+  ["Performance & Testing", "Производительность и тестирование", [8, 17]],
+  ["APIs & Messaging", "API и обмен сообщениями", [12, 13]],
+  ["Infrastructure & Delivery", "Инфраструктура и доставка", [11, 20, 10]],
+  ["Observability & Reliability", "Наблюдаемость и надёжность", [14, 15]],
+  ["Architecture", "Архитектура", [16]],
+  ["Leadership, Planning & Documentation", "Лидерство, планирование и документация", [18, 21, 22]],
+  ["AI-Assisted Development", "AI-разработка", [19]],
+  ["Cloud & Design Tools", "Облако и инструменты дизайна", [23]],
+];
+
+function groupedExperience(job, lang) {
+  const layout = experienceGroups[job.company];
+  if (!layout) return null;
+  const fields = { a: job.achievements, r: job.responsibilities, c: job.contributions };
+  const used = new Set();
+  const groups = layout.map(([enTitle, ruTitle, refs]) => ({
+    title: lang === 'ru' ? ruTitle : enTitle,
+    items: refs.map(ref => {
+      const item = fields[ref[0]]?.[Number(ref.slice(1))];
+      if (!item || used.has(ref)) throw new Error(`Invalid/duplicate experience reference: ${job.company} ${ref}`);
+      used.add(ref);
+      return item;
+    }),
+  }));
+  if (used.size !== Object.values(fields).flat().length) throw new Error(`Ungrouped experience: ${job.company}`);
+  return groups;
+}
+
+function groupedSkills(data) {
+  const used = skillGroups.flatMap(([, , indexes]) => indexes);
+  if (new Set(used).size !== data.skills.length || used.length !== data.skills.length) {
+    throw new Error('Skills grouping must cover every source category exactly once');
+  }
+  return skillGroups.map(([enLabel, ruLabel, indexes]) => ({
+    label: data.lang === 'ru' ? ruLabel : enLabel,
+    items: indexes.length === 1 ? data.skills[indexes[0]].items
+      : [...new Set(indexes.flatMap(i => data.skills[i].items.split(', ')))].join(', '),
+  }));
+}
+
 // --------------------------------------------------------------------- styles
 const css = `
   *{box-sizing:border-box}
@@ -499,18 +575,19 @@ const css = `
   h2{font-size:12pt;margin:10pt 0 4pt;break-after:avoid}
   h3{font-size:11pt;margin:8pt 0 3pt;break-after:avoid}
   p{margin:0 0 4pt;orphans:3;widows:3}
-  .role,.domains{margin-bottom:5pt}
-  .contacts{margin:8pt 0}
-  .contacts p{margin:0 0 2pt}
+  .role,.domains{margin-bottom:3pt}
+  .contacts{margin:5pt 0}
+  .contacts p{margin:0;line-height:1.15}
   .contact-email{white-space:nowrap}
   .job{margin-bottom:9pt}
   .job__heading{break-inside:avoid;break-after:avoid}
   .job__co{font-weight:bold;font-size:11pt;margin:0 0 3pt}
   .job__period,.job__unit,.job__role,.job__meta{margin:0 0 2pt}
-  .block{margin-top:5pt}
+  .block{margin-top:7pt}
+  .block--compact{break-inside:avoid}
   .block__label{font-weight:bold;margin:0 0 3pt;break-after:avoid}
   ul{list-style:none;padding:0;margin:0}
-  li{margin:0 0 3pt;break-inside:avoid;orphans:3;widows:3}
+  li{margin:0 0 4pt;break-inside:avoid;orphans:3;widows:3}
   .stack{margin-top:6pt;break-inside:avoid;break-before:avoid}
   .project{margin-top:8pt}
   .edu__row,.cert,.award{break-inside:avoid;margin-bottom:6pt}
@@ -529,7 +606,9 @@ const css = `
 // --------------------------------------------------------------------- render
 function list(label, items) {
   if (!items || !items.length) return '';
-  return `<div class="block"><div class="block__label">${label}</div><ul>${
+  // Keep short project groups together; let long groups flow to avoid large gaps.
+  const compact = items.length <= 2 && items.join(' ').length <= 900;
+  return `<div class="block${compact ? ' block--compact' : ''}"><div class="block__label">${label}</div><ul>${
     items.map((i) => `<li>- ${inline(i)}</li>`).join('')}</ul></div>`;
 }
 
@@ -572,8 +651,8 @@ function render(d) {
         <ul>${project.details.map((detail) => `<li>- ${inline(detail)}</li>`).join('')}</ul>
         <div class="stack">${d.L.stack}: ${project.skills.map(inline).join(', ')}</div>
       </div>`).join('')}
-      ${list(d.L.achievements, j.achievements)}
-      ${list(d.L.responsibilities, [...j.responsibilities, ...j.contributions])}
+      ${groupedExperience(j, d.lang)?.map(group => list(group.title, group.items)).join('')
+        ?? (list(d.L.achievements, j.achievements) + list(d.L.responsibilities, [...j.responsibilities, ...j.contributions]))}
       ${j.stack ? `<div class="stack">${d.L.stack}: ${inline(j.stack)}</div>` : ''}
     </div>`).join('')}</section>`;
 
@@ -586,19 +665,16 @@ function render(d) {
 
   const certs = `<section><h2>${d.L.certs}</h2>${d.certs.map((c) => `
     <div class="cert">
-      <div class="row__top"><span class="row__title"><a href="${c.href}">${inline(c.title)}</a></span>
-        <span class="row__date">${inline(c.date)}</span></div>
-      <div class="row__sub">${inline(c.issuer)}</div>
+      <div class="credential"><strong><a href="${c.href}">${inline(c.title)}</a></strong> — ${inline(c.issuer)}; ${inline(c.date)}</div>
       <div class="row__tags">${inline(c.tags)}</div>
     </div>`).join('')}</section>`;
 
   const skills = `<section><h2>${d.L.skills}</h2><div class="skills__grid">${
-    d.skills.map((s) => `<div class="skill__row">${inline(s.label)}: ${inline(s.items)}</div>`).join('')}</div></section>`;
+    groupedSkills(d).map((s) => `<div class="skill__row"><strong>${inline(s.label)}:</strong> ${inline(s.items)}</div>`).join('')}</div></section>`;
 
   const awards = `<section><h2>${d.L.awards}</h2>${d.awards.map((a) => `
     <div class="award">
-      <div class="row__top"><span class="row__title">${inline(a.title)}</span>
-        <span class="row__date">${inline(a.date)}; ${inline(a.org)}</span></div>
+      <div class="credential"><strong>${inline(a.title)}</strong> — ${inline(a.org)}; ${inline(a.date)}</div>
       <div class="row__text">${inline(a.text)}</div>
     </div>`).join('')}</section>`;
 

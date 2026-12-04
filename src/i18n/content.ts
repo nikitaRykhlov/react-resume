@@ -117,9 +117,9 @@ const en: Content = {
   about: {
     title: 'I build systems meant to last.',
     paras: [
-      'Over 7 years of software development experience across search, recommendations and personalization, e-commerce and B2B commerce, workflow automation and low-code platforms, as well as internal engineering platforms and infrastructure. My focus is high-load distributed systems where performance, reliability and fault tolerance are essential under intense workloads. I take an AI-native approach to software development, guiding AI agents from design through implementation and validation while owning architecture, code quality, and production reliability.',
-      'I care about architectures that are scalable and flexible, but also easy to support and evolve over time. Years in large technology companies with rigorous standards gave me a strategic mindset and the habit of crafting long-lasting, efficient solutions.',
-      'Alongside back-end work I have hands-on front-end experience, so I approach projects full-stack. When I take ownership of a task, I deliver on time, with high quality — whatever the scope.',
+      "Software engineer with 7+ years of software development experience, including work at large technology companies, combining hands-on backend and frontend development with technical leadership.",
+      "I design and maintain high-load distributed systems with a focus on performance, reliability and fault tolerance, building scalable, flexible architectures that are easy to support and evolve.",
+      "I take an AI-native approach, guiding agents from design through implementation and validation while owning architecture, code quality, production reliability and end-to-end delivery.",
     ],
   },
   metrics: [
@@ -321,9 +321,9 @@ const ru: Content = {
   about: {
     title: 'Создаю системы, которые живут долго.',
     paras: [
-      'Более 7 лет опыта в разработке ПО в области поиска, рекомендаций и персонализации, электронной и B2B-коммерции, автоматизации бизнес-процессов, low-code-платформ, а также внутренних инженерных платформ и инфраструктуры. Мой фокус — высоконагруженные распределённые системы, где под нагрузкой критичны производительность, надёжность и отказоустойчивость. Использую AI-native подход к разработке: выстраиваю работу AI-агентов от проектирования до проверки реализации, отвечая за архитектуру, качество кода и надёжность решений в production.',
-      'Мне важны архитектуры, которые легко масштабировать и развивать, но при этом удобно поддерживать. Годы в крупных технологических компаниях со строгими стандартами дали стратегическое мышление и привычку делать долговечные эффективные решения.',
-      'Помимо backend у меня есть практика на frontend, поэтому подхожу к проектам full-stack. Когда беру задачу — довожу её в срок и с высоким качеством, независимо от масштаба.',
+      "Инженер с опытом более 7 лет в разработке ПО, включая работу в крупных технологических компаниях: совмещаю личную backend- и frontend-разработку с техническим лидерством.",
+      "Проектирую и поддерживаю высоконагруженные распределённые системы с акцентом на производительность, надёжность и отказоустойчивость; создаю масштабируемые, гибкие архитектуры, которые удобно поддерживать и развивать.",
+      "Использую AI-native подход: выстраиваю работу агентов от проектирования до реализации и проверки, отвечая за архитектуру, качество кода, надёжность в production и доставку результата.",
     ],
   },
   metrics: [

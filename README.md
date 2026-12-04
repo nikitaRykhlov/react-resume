@@ -50,8 +50,9 @@ Edit the résumé copy in `scripts/build-cv.mjs` (source of truth: the full
 `CHROME_BIN=/path/to/chrome npm run cv` if Chrome isn't auto-detected.
 
 The PDF uses black Arial text, full-width dates, one contact per line, visible
-contact URLs and literal list markers. No columns, decorative rules or inline
-emphasis are used. This reduces parsing risks but cannot guarantee compatibility
+contact URLs and literal list markers. Experience is grouped by project, metrics
+use restrained bold emphasis, and skill categories are consolidated without losing
+unique terms. No columns or decorative rules are used. This reduces parsing risks but cannot guarantee compatibility
 with every ATS. Verify text extraction and page breaks after generating both PDFs.
 Both PDFs are generated and checked before replacing the downloadable files; a
 browser failure leaves the existing files untouched.

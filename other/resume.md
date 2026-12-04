@@ -6,11 +6,11 @@ Search, Recommendations & Personalization · E-commerce & B2B Commerce · Workfl
 
 ## About
 
-Over 7 years of software development experience across search, recommendations and personalization, e-commerce and B2B commerce, workflow automation and low-code platforms, as well as internal engineering platforms and infrastructure. My expertise lies in designing and maintaining high-load distributed systems, where performance, reliability and fault tolerance are essential under intense workloads. I emphasize architectures that are not only scalable and flexible but also easy to support and evolve over time. I take an AI-native approach to software development, guiding AI agents from design through implementation and validation while owning architecture, code quality, and production reliability.
+Software engineer with 7+ years of software development experience, including work at large technology companies, combining hands-on backend and frontend development with technical leadership.
 
-Throughout my career I’ve worked in large technology companies known for their rigorous standards, which helped me develop a strategic mindset and the ability to craft long-lasting, efficient solutions. In addition to back-end development, I have hands-on experience in front-end technologies, allowing me to approach projects from a full-stack perspective.
+I design and maintain high-load distributed systems with a focus on performance, reliability and fault tolerance, building scalable, flexible architectures that are easy to support and evolve.
 
-I enjoy sharing knowledge and best practices, which is why I actively maintain and develop a technical blog. When entrusted with a task, I take full ownership and ensure timely delivery with high efficiency and quality, regardless of the project’s scope or audience.
+I take an AI-native approach, guiding agents from design through implementation and validation while owning architecture, code quality, production reliability and end-to-end delivery.
 
 ## Top Skills
 
@@ -40,31 +40,43 @@ The rest of the skills can be found in [this section](#skills).
 
 *Abu Dhabi, UAE — Remote*
 
-#### **Key Achievements**
-
-- Built a universal blender combining organic and advertising items/merchants into a ranked feed, with template-based source mixing, cross-window deduplication and caching for faster responses. Increased advertising coverage across product screens from **24.3% to 88.1%**.
-- Accelerated catalog update delivery to users from **13–16 hours to 2 hours** (an **~87% reduction**) by decoupling pipeline stages and building a dedicated delivery orchestrator.
-- Raised successful delivery-process runs from **73.12% to 95.6%** by adding dynamic validation rules and dry-run validation.
-- Built a process- and system-state monitoring tool, cutting incident detection time from **30–60 minutes to 1–15 minutes**.
-- Partnered with the ML team to implement dynamic, contract-based loading of product, user and merchant embeddings, plus loading and indexing of multiple CTR-model versions from GCS. Enabled comparison and switching within experiments without code releases, reducing new ML-experiment setup time by **~71%**.
-- Implemented incremental user-embedding refresh instead of full reindexing, lowering embedding update cost by **~63%**.
-- Country-based filtering per shard reduced average search latency by **~38%** and documents scanned per query by **~55%**, while maintaining **99.95%** Elasticsearch cluster availability throughout the migration.
-
-#### **Responsibilities**
+#### **Catalog pipeline**
 
 - Acted as Feature/Tech Lead across initiatives, owning solution architecture, delivery and hands-on development. For the catalog pipeline redesign, managed a project team of two other backend engineers and QA, agreed timelines, managed scope and coordinated implementation.
-- Designed and developed search and recommendation engines, including merchant suggest improvements and result limiting.
-- Led the Elasticsearch geo-sharding migration for a new-country launch: requirements gathering, functional and load testing, HA/failover validation and recovery-scenario documentation.
-- Handled on-call rotations, authored incident documentation and postmortems in English, and mentored colleagues, including writing performance reviews.
-
-#### **Technical Contributions**
-
 - Personally built a React UI for catalog pipeline management and debugging.
-- Delivered centralized configuration per A/B experiment group with a versioned management API, enabling other product teams to independently change their search, catalog and recommendation surfaces through experiments.
+- Accelerated catalog update delivery to users from **13–16** hours to **2** hours (an **~87%** reduction) by decoupling pipeline stages and building a dedicated delivery orchestrator.
+- Raised successful delivery-process runs from **73.12%** to **95.6%** by adding dynamic validation rules and dry-run validation.
+
+#### **Search, recommendations & blending**
+
+- Designed and developed search and recommendation engines, including merchant suggest improvements and result limiting.
+- Built a universal blender combining organic and advertising items/merchants into a ranked feed, with template-based source mixing, cross-window deduplication and caching for faster responses. Increased advertising coverage across product screens from **24.3%** to **88.1%**.
 - Rebuilt the category tree as a facet-based structure with counters and facet logic.
 - Diagnosed an Elasticsearch performance bottleneck in JSON deserialization within the ES client and evaluated a custom marshaller.
-- Stabilized Elasticsearch indexing during Pub/Sub update spikes by introducing backpressure and switching consumption from push to pull.
+
+#### **Elasticsearch geo-sharding**
+
+- Led the Elasticsearch geo-sharding migration for a new-country launch: requirements gathering, functional and load testing, HA/failover validation and recovery-scenario documentation.
+- Country-based filtering per shard reduced average search latency by **~38%** and documents scanned per query by **~55%**, while maintaining **99.95%** Elasticsearch cluster availability throughout the migration.
+
+#### **ML experiments & data delivery**
+
+- Partnered with the ML team to implement dynamic, contract-based loading of product, user and merchant embeddings, plus loading and indexing of multiple CTR-model versions from GCS. Enabled comparison and switching within experiments without code releases, reducing new ML-experiment setup time by **~71%**.
+- Implemented incremental user-embedding refresh instead of full reindexing, lowering embedding update cost by **~63%**.
 - Authored Apache Airflow DAGs for BigQuery-to-GCS delivery and implemented application-side ingestion from GCS into Elasticsearch/PostgreSQL.
+
+#### **Configuration platform**
+
+- Delivered centralized configuration per A/B experiment group with a versioned management API, enabling other product teams to independently change their search, catalog and recommendation surfaces through experiments.
+
+#### **Reliability & team development**
+
+- Built a process- and system-state monitoring tool, cutting incident detection time from **30–60** minutes to **1–15** minutes.
+- Stabilized Elasticsearch indexing during Pub/Sub update spikes by introducing backpressure and switching consumption from push to pull.
+- Handled on-call rotations, authored incident documentation and postmortems in English, and mentored colleagues, including writing performance reviews.
+
+#### **AI-native development**
+
 - Used Cursor, Claude Code, GitHub Spec Kit, OpenCode and MCP for prototyping, spec-driven development and delivery. Built custom Skills and MCP integrations to provide agents with team conventions and search-service/API context.
 
 **Team Size:** 7 people
@@ -79,21 +91,24 @@ The rest of the skills can be found in [this section](#skills).
 
 *Abu Dhabi, UAE — Remote*
 
-#### **Key Achievements**
-
-- Extracted B2B logic from a Ruby/Rails monolith into Golang microservices with PostgreSQL and Kafka, applying Event Storming and Domain-Driven Design (DDD). Reduced deployment times by **34.5%** and bug rates by **20.4%** by decoupling B2C/B2B workflows and improving modularity.
-- Delivered an admin workflow for creating wholesale orders on behalf of B2B customers, using Redis caching and S3 storage, contributing to **427%** B2B sales growth within six months.
-- Built a loyalty program with tiered rewards, personalized offers and gRPC inter-service communication, improving client retention by **21.8%**.
-- Maintained **99.9% uptime** through Kubernetes container orchestration, fault tolerance and proactive monitoring.
-
-#### **Responsibilities**
+#### **Assisted B2B ordering**
 
 - Acted as feature lead for assisted B2B ordering: gathered requirements and developed a workflow with custom wholesale prices and mandatory supervisor approval through the Jira API, replacing managers logging into customer accounts.
-- Conducted technical interviews, onboarded 5 specialists and supported SLAs through on-call rotations.
+- Delivered an admin workflow for creating wholesale orders on behalf of B2B customers, using Redis caching and S3 storage, contributing to **427%** B2B sales growth within six months.
 
-#### **Technical Contributions**
+#### **Monolith decomposition**
 
+- Extracted B2B logic from a Ruby/Rails monolith into Golang microservices with PostgreSQL and Kafka, applying Event Storming and Domain-Driven Design (DDD). Reduced deployment times by **34.5%** and bug rates by **20.4%** by decoupling B2C/B2B workflows and improving modularity.
 - Implemented event-driven communication using Kafka.
+
+#### **Loyalty program**
+
+- Built a loyalty program with tiered rewards, personalized offers and gRPC inter-service communication, improving client retention by **21.8%**.
+
+#### **Reliability, delivery & team**
+
+- Maintained **99.9%** uptime through Kubernetes container orchestration, fault tolerance and proactive monitoring.
+- Conducted technical interviews, onboarded 5 specialists and supported SLAs through on-call rotations.
 - Applied Test-Driven Development (TDD) to maintain code quality.
 - Managed GitLab CI/CD pipelines and tracked tasks in Jira.
 
@@ -116,19 +131,22 @@ The rest of the skills can be found in [this section](#skills).
 
 *Tbilisi, Georgia — Remote*
 
-#### **Key Achievements**
-
-- Identified backend bottlenecks and optimized document generation, reducing processing time by **25.5%** and improving operational efficiency.
-- Achieved **97% test coverage** using TDD with unit, integration and end-to-end tests, reducing runtime errors, improving stability and maintainability, and limiting technical debt.
-- Delivered responsive Angular interfaces integrated with the backend: a low-code process-editor block for document generation and a client component for retrieving and viewing results, improving document-workflow usability.
-
-#### **Responsibilities**
+#### **Low-code platform**
 
 - Developed a low-code business process automation platform across Golang backend and Angular frontend using microservices; document generation and templating were one of the projects.
+
+#### **Document generation**
+
 - Implemented backend document-templating functionality for plaintext, DOCX and XLSX. Helped select the template syntax using user feedback and the architecture separating Go parameter handling from C# document generation for Microsoft ecosystem integration.
+- Delivered responsive Angular interfaces integrated with the backend: a low-code process-editor block for document generation and a client component for retrieving and viewing results, improving document-workflow usability.
+- Identified backend bottlenecks and optimized document generation, reducing processing time by **25.5%** and improving operational efficiency.
+
+#### **Quality & mentoring**
+
+- Achieved **97%** test coverage using TDD with unit, integration and end-to-end tests, reducing runtime errors, improving stability and maintainability, and limiting technical debt.
 - Mentored junior developers, conducted code reviews and shared engineering practices.
 
-#### **Technical Contributions**
+#### **Infrastructure & delivery**
 
 - Used Kubernetes for container orchestration, fault tolerance, high availability and scaling as workloads grew.
 - Integrated Redis caching and S3 storage to improve application performance.
@@ -154,15 +172,21 @@ The rest of the skills can be found in [this section](#skills).
 
 *Tbilisi, Georgia — Remote*
 
-#### **Key Achievements**
+#### **Robotics SDK**
 
 - Designed and built a microcomponent-management SDK from scratch using Golang and gRPC for robotics integration, with cgo for hardware interaction.
+
+#### **Remote device control**
+
 - Built a remote-control system from scratch: Golang backend, React.js client interface and WebSockets for real-time device control, improving device management and usability.
 - Used Docker to simplify deployment and scaling of the remote-control system and reduce maintenance complexity.
+
+#### **SPECTR & RepkaPi**
+
 - Contributed database design and application logic in PHP and MySQL to the [SPECTR Traffic Rules](https://spectr-pdd.ru/) system, improving usability for traffic-rules education.
 - Tested operating-system options and configured software for the [RepkaPi](https://repka-pi.ru/) single-board computer, improving its setup.
 
-#### **Technical Contributions**
+#### **Engineering practices**
 
 - Used Jenkins for CI/CD pipelines.
 - Modeled architecture with UML and BPMN to support clarity and team alignment.
@@ -263,73 +287,39 @@ Golang, Software Development, Programming Languages
 
 **Languages:** English (Professional working proficiency), Russian (native)
 
-**Programming Languages:** Go (Golang), JavaScript, TypeScript, PHP, C#, Python, Bash
+**Programming & Web:** Go (Golang), JavaScript, TypeScript, PHP, C#, Python, Bash, Node.js, HTML, CSS, React, Angular, SASS
 
-**Backend Runtime:** Node.js
+**Databases & Data Engineering:** PostgreSQL, Elasticsearch, OpenSearch, MySQL, Redis, S3, Google Cloud Storage (GCS), MongoDB, Query Optimization, Indexing, Transactions & Isolation Levels, Database Migrations
 
-**Frontend Development:** HTML, CSS, React, Angular, SASS
+**Search & Data Pipelines:** Search Relevance, Ranking, Information Retrieval, Recommendation Systems, Personalization, Embeddings, A/B Testing, Experimentation, Search Indexing, Search Query Optimization, Faceted Search, Autocomplete, Feature Engineering Pipelines, Vector Search, Workflow Orchestration, Data Pipelines, ETL/ELT, Data Quality
 
-**Storages:** PostgreSQL, Elasticsearch, OpenSearch, MySQL, Redis, S3, Google Cloud Storage (GCS), MongoDB
+**Performance & Testing:** Profiling, Benchmarking, Concurrency, Test-Driven Development (TDD)
 
-**Search & Ranking:** Search Relevance, Ranking, Information Retrieval, Recommendation Systems, Personalization, Embeddings, A/B Testing, Experimentation, Search Indexing, Search Query Optimization, Faceted Search, Autocomplete, Feature Engineering Pipelines, Vector Search
+**APIs & Messaging:** REST API, gRPC, Protocol Buffers (protobuf), OpenAPI/Swagger, WebSockets, JWT, OAuth 2.0, API Versioning, Backward Compatibility, Schema Evolution, Kafka, Google Cloud Pub/Sub, Delivery Semantics, Consumer Groups, Partitioning, Dead-Letter Queues
 
-**Database Engineering:** Query Optimization, Indexing, Transactions & Isolation Levels, Database Migrations
+**Infrastructure & Delivery:** Docker, Kubernetes, Helm, Infrastructure as Code (IaC), ArgoCD, Nginx, Apache Airflow, GitLab CI/CD, Jenkins, Git, GitLab
 
-**Performance & Concurrency:** Profiling, Benchmarking, Concurrency
+**Observability & Reliability:** Prometheus, Grafana, VictoriaMetrics, Datadog, OpenTelemetry, Jaeger, Loki, Graylog, Kibana, Sentry, SLO, SLA, Alerting, Incident Management, Postmortems, On-call, Disaster Recovery, Capacity Planning, Load Testing, Fault Tolerance Testing, Zero-Downtime Deployments
 
-**Data Pipelines:** Workflow Orchestration, Data Pipelines, ETL/ELT, Data Quality
+**Architecture:** Software Architecture, Domain-Driven Design (DDD), Clean Architecture, CQRS, Outbox Pattern, Idempotency, Rate Limiting, Event-Driven Architecture, Microservices, Scalability, High Availability, Distributed Systems, Retries & Backoff, Circuit Breakers, Backpressure, Deduplication, FSD
 
-**Version Control:** Git, GitLab
-
-**Infrastructure & Orchestration:** Docker, Kubernetes, Helm, Infrastructure as Code (IaC), ArgoCD, Nginx, Apache Airflow
-
-**APIs & Communication:** REST API, gRPC, Protocol Buffers (protobuf), OpenAPI/Swagger, WebSockets, JWT, OAuth 2.0, API Versioning, Backward Compatibility, Schema Evolution
-
-**Messaging Systems:** Kafka, Google Cloud Pub/Sub, WebSockets, Delivery Semantics, Consumer Groups, Partitioning, Dead-Letter Queues
-
-**Observability & Monitoring:** Prometheus, Grafana, VictoriaMetrics, Datadog, OpenTelemetry, Jaeger, Loki, Graylog, Kibana, Sentry
-
-**Reliability & SRE:** SLO, SLA, Alerting, Incident Management, Postmortems, On-call, Disaster Recovery, Capacity Planning, Load Testing, Fault Tolerance Testing, Zero-Downtime Deployments
-
-**Design Methodologies & Principles:** Software Architecture, Domain-Driven Design (DDD), Clean Architecture, CQRS, Outbox Pattern, Idempotency, Rate Limiting, Event-Driven Architecture, Microservices, Scalability, High Availability, Distributed Systems, Retries & Backoff, Circuit Breakers, Backpressure, Deduplication, FSD
-
-**Development Practices:** Test-Driven Development (TDD)
-
-**Leadership & Collaboration:** Technical Leadership, Mentoring, System Design, Code Review, Hiring, Technical Interviewing, Stakeholder Management, Agile, RFCs, ADRs, Technical Planning, Cross-team Collaboration
+**Leadership, Planning & Documentation:** Technical Leadership, Mentoring, System Design, Code Review, Hiring, Technical Interviewing, Stakeholder Management, Agile, RFCs, ADRs, Technical Planning, Cross-team Collaboration, Jira, UML, BPMN, C4, Mermaid, Postman
 
 **AI-Assisted Development:** Cursor, Claude Code, Codex, GitHub Spec Kit, Claude Design, OpenCode, Model Context Protocol (MCP), Claude Skills, AI Harnesses
 
-**CI/CD Tools:** GitLab CI/CD, Jenkins
-
-**Project Management:** Jira
-
-**Modeling & Documentation:** UML, BPMN, C4, Mermaid, Postman
-
-**Cloud & Other:** Google Cloud Platform, Figma
+**Cloud & Design Tools:** Google Cloud Platform, Figma
 
 ## Honors & Awards
 
-**Sales Growth Excellence Award**
-
-**Sep 2024**
-
-*Issued by Kuper*
+**Sales Growth Excellence Award** — Kuper; Sep 2024
 
 Contributed to 427% B2B sales growth within six months by delivering an admin workflow for assisted wholesale ordering, using Redis and S3. The workflow used scalable architecture and caching to handle high transaction volumes.
 
-**Code Quality Champion Award**
-
-**Oct 2023**
-
-*Issued by ELMA365*
+**Code Quality Champion Award** — ELMA365; Oct 2023
 
 Achieved 97% test coverage through rigorous Test-Driven Development (TDD) practices, minimizing runtime errors and enhancing system stability. Demonstrated expertise in unit, integration, and end-to-end testing to ensure maintainable and reliable code.
 
-**Operational Efficiency Excellence Award**
-
-**Sep 2023**
-
-*Issued by ELMA365*
+**Operational Efficiency Excellence Award** — ELMA365; Sep 2023
 
 Recognized for reducing document generation time by 25.5%, significantly improving operational efficiency. Optimized backend workflows and implemented performance enhancements using Golang and microservices architecture.
 
