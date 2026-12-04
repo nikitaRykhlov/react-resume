@@ -75,6 +75,7 @@ const shared = {
 const en = {
   ...shared,
   lang: 'en',
+  location: 'Tbilisi, Georgia',
   domains: 'Search, Recommendations & Personalization · E-commerce & B2B Commerce · Workflow Automation & Low-code Platforms · Platform Engineering & Infrastructure',
   L: {
     about: 'About', topSkills: 'Top Skills', experience: 'Experience',
@@ -280,6 +281,7 @@ const en = {
 const ru = {
   ...shared,
   lang: 'ru',
+  location: 'Тбилиси, Грузия',
   domains: 'Поиск, рекомендации и персонализация · Электронная коммерция и B2B · Автоматизация бизнес-процессов и low-code-платформы · Платформенная инженерия и инфраструктура',
   roleLine: 'AI-Native Software Engineer · Senior Backend Engineer · Tech Lead',
   L: {
@@ -573,12 +575,8 @@ const css = `
   p{margin:0 0 4pt;orphans:3;widows:3}
   .role{font-weight:bold;margin-bottom:4pt}
   .domains{margin-bottom:4pt;color:#333}
-  .contacts{margin:6pt 0;font-size:10pt;color:#333}
-  .contacts p{margin:0;line-height:1.15}
-  /* Keep the email at the previously verified 10.5pt size, independent of the
-     smaller contact metadata. PDFKit split the underscore at 10pt. */
-  .contacts .contact-email{white-space:nowrap;font-size:10.5pt;color:#000;
-    font-weight:normal;font-style:normal;line-height:1.15}
+  .contacts{margin:6pt 0;font-size:10.5pt;line-height:1.3;color:#000}
+  .contact-item{white-space:nowrap}
   .job{margin-bottom:16pt}
   .job__heading{break-inside:avoid;break-after:avoid}
   .job__co{font-weight:bold;font-size:13.5pt;line-height:1.15;margin:0 0 4pt}
@@ -624,14 +622,13 @@ function render(d) {
       <h1>${inline(d.name)}</h1>
       <div class="role">${inline(d.roleLine.replaceAll(' · ', '; '))}</div>
       <div class="domains">${inline(d.domains.replaceAll(' · ', '; '))}</div>
-      <div class="contacts">
-        <p>${d.lang === 'ru' ? 'Сайт' : 'Website'}: <a href="${d.website.href}">${inline(d.website.href)}</a></p>
-        <p>${d.lang === 'ru' ? 'Телефон' : 'Phone'}: ${inline(d.phone.label)}</p>
-        <p class="contact-email">Email: ${inline(d.email)}</p>
-        <p>LinkedIn: <a href="${d.linkedin.href}">${inline(d.linkedin.href)}</a></p>
-        <p>GitHub: <a href="${d.github.href}">${inline(d.github.href)}</a></p>
-        <p>${d.lang === 'ru' ? 'Часовой пояс' : 'Time zone'}: ${inline(d.timezone)}</p>
-      </div>
+      <p class="contacts">${[
+        `<span class="contact-item">${inline(d.location)} (${inline(d.timezone)})</span>`,
+        `<span class="contact-item">${inline(d.phone.label)}</span>`,
+        `<span class="contact-item">${inline(d.email)}</span>`,
+        ...[d.website, d.linkedin, d.github].map(contact =>
+          `<a class="contact-item" href="${inline(contact.href)}">${inline(contact.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`),
+      ].join(' | ')}</p>
     </div>`;
 
   const about = `<section class="about"><h2>${d.lang === 'en' ? 'Professional Summary' : d.L.about}</h2>${
