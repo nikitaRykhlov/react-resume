@@ -18,7 +18,8 @@
     "cv": "node scripts/build-cv.mjs",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build",
+    "og": "node scripts/build-og.mjs"
   },
   "devDependencies": {
     "@types/node": "^24.13.2",

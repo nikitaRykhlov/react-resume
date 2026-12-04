@@ -36,6 +36,8 @@ React 18, TypeScript в strict-режиме, Vite 7, SCSS. Поддержива�
 | `public/cv/` | Скачиваемые PDF; не обновляются при обычной сборке сайта |
 | `other/resume.md` | Markdown-резюме для GitHub и GitLab |
 | `other/linkedin/banner.html` | HTML/CSS-баннер для LinkedIn |
+| `other/og/og.html` | HTML/CSS для OG-картинки 1200 × 630 |
+| `scripts/build-og.mjs` | Экспорт OG в `public/OG.png` через Chrome |
 | `index.html` | SEO, Open Graph, Twitter Card и применение темы до первого рендера |
 | `public/` | Фото, иконки, OG-изображение, manifest, robots.txt, CNAME и redirects |
 | `vite.config.ts` | Сборка в `build/`, используемую gh-pages |
@@ -184,6 +186,7 @@ React 18, TypeScript в strict-режиме, Vite 7, SCSS. Поддержива�
 | `npm run build` | Проверка TypeScript и production-сборка в `build/` |
 | `npm run preview` | Просмотр уже собранного сайта |
 | `npm run cv` | Отдельная генерация EN/RU PDF через системный браузер |
+| `npm run og` | Генерация `public/OG.png` из `other/og/og.html` |
 | `npm run deploy` | Публикация `build/` через gh-pages; predeploy запускает сборку |
 
 - После изменений кода или контента запускай `npm run build` и `git diff --check`.
@@ -204,3 +207,8 @@ React 18, TypeScript в strict-режиме, Vite 7, SCSS. Поддержива�
 
 - Последняя попытка `npm run cv` завершилась `SIGABRT` системного Chrome.
   Исходник CV обновлён, но актуальность готовых PDF не подтверждена.
+
+При изменении стажа и позиционирования обновляй также `other/og/og.html`
+и пересоздавай `public/OG.png` командой `npm run og`. При сбое явно сообщай,
+что готовая OG-картинка осталась прежней. Запрет генерации PNG-баннера LinkedIn
+не распространяется на OG-картинку.
