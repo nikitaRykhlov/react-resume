@@ -42,14 +42,14 @@ The rest of the skills can be found in [this section](#skills).
 
 #### **Catalog pipeline**
 
-- Acted as Feature/Tech Lead across initiatives, owning solution architecture, delivery and hands-on development. For the catalog pipeline redesign, managed a project team of two other backend engineers and QA, agreed timelines, managed scope and coordinated implementation.
+- Acted as Feature/Tech Lead across initiatives, owning solution architecture, delivery and hands-on development. For the catalog pipeline redesign, managed a project team of two other backend engineers and QA, agreed on timelines, managed scope and coordinated implementation.
 - Personally built a React UI for catalog pipeline management and debugging.
-- Accelerated catalog update delivery to users from **13–16** hours to **2** hours (an **~87%** reduction) by decoupling pipeline stages and building a dedicated delivery orchestrator.
+- Accelerated catalog update delivery to users from **13–16** hours to **2** hours (a reduction of approximately **87%**) by decoupling pipeline stages and building a dedicated delivery orchestrator.
 - Raised successful delivery-process runs from **73.12%** to **95.6%** by adding dynamic validation rules and dry-run validation.
 
 #### **Search, recommendations & blending**
 
-- Designed and developed search and recommendation engines, including merchant suggest improvements and result limiting.
+- Designed and developed search and recommendation engines, including improvements to merchant suggestions and result limiting.
 - Built a universal blender combining organic and advertising items/merchants into a ranked feed, with template-based source mixing, cross-window deduplication and caching for faster responses. Increased advertising coverage across product screens from **24.3%** to **88.1%**.
 - Rebuilt the category tree as a facet-based structure with counters and facet logic.
 - Diagnosed an Elasticsearch performance bottleneck in JSON deserialization within the ES client and evaluated a custom marshaller.
@@ -184,7 +184,7 @@ The rest of the skills can be found in [this section](#skills).
 #### **SPECTR & RepkaPi**
 
 - Contributed database design and application logic in PHP and MySQL to the [SPECTR Traffic Rules](https://spectr-pdd.ru/) system, improving usability for traffic-rules education.
-- Tested operating-system options and configured software for the [RepkaPi](https://repka-pi.ru/) single-board computer, improving its setup.
+- Tested operating-system options and configured software for the [RepkaPi](https://repka-pi.ru/) single-board computer, refining its software configuration.
 
 #### **Engineering practices**
 
@@ -287,7 +287,7 @@ Golang, Software Development, Programming Languages
 
 **Languages:** English (Professional working proficiency), Russian (native)
 
-**Programming & Web:** Go (Golang), JavaScript, TypeScript, PHP, C#, Python, Bash, Node.js, HTML, CSS, React, Angular, SASS
+**Programming & Web:** Go (Golang), JavaScript, TypeScript, PHP, C#, Python, Bash, Node.js, cgo, HTML, CSS, React, Angular, SASS
 
 **Databases & Data Engineering:** PostgreSQL, Elasticsearch, OpenSearch, MySQL, Redis, S3, Google Cloud Storage (GCS), MongoDB, Query Optimization, Indexing, Transactions & Isolation Levels, Database Migrations
 
@@ -301,13 +301,13 @@ Golang, Software Development, Programming Languages
 
 **Observability & Reliability:** Prometheus, Grafana, VictoriaMetrics, Datadog, OpenTelemetry, Jaeger, Loki, Graylog, Kibana, Sentry, SLO, SLA, Alerting, Incident Management, Postmortems, On-call, Disaster Recovery, Capacity Planning, Load Testing, Fault Tolerance Testing, Zero-Downtime Deployments
 
-**Architecture:** Software Architecture, Domain-Driven Design (DDD), Clean Architecture, CQRS, Outbox Pattern, Idempotency, Rate Limiting, Event-Driven Architecture, Microservices, Scalability, High Availability, Distributed Systems, Retries & Backoff, Circuit Breakers, Backpressure, Deduplication, FSD
+**Architecture:** Software Architecture, Domain-Driven Design (DDD), Event Storming, Clean Architecture, CQRS, Outbox Pattern, Idempotency, Rate Limiting, Event-Driven Architecture, Microservices, Scalability, High Availability, Distributed Systems, Retries & Backoff, Circuit Breakers, Backpressure, Deduplication, FSD
 
 **Leadership, Planning & Documentation:** Technical Leadership, Mentoring, System Design, Code Review, Hiring, Technical Interviewing, Stakeholder Management, Agile, RFCs, ADRs, Technical Planning, Cross-team Collaboration, Jira, UML, BPMN, C4, Mermaid, Postman
 
 **AI-Assisted Development:** Cursor, Claude Code, Codex, GitHub Spec Kit, Claude Design, OpenCode, Model Context Protocol (MCP), Claude Skills, AI Harnesses
 
-**Cloud & Design Tools:** Google Cloud Platform, Figma
+**Cloud & Design Tools:** Google Cloud Platform, BigQuery, Figma
 
 ## Honors & Awards
 
