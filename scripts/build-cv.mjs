@@ -38,14 +38,25 @@ function findChrome() {
   throw new Error('No Chrome/Chromium found. Set CHROME_BIN to a Chromium binary.');
 }
 
-// Keep body text in ordinary text runs: no inline font changes or nowrap spans.
+// Keep compound terms and numeric ranges together without replacing their literal
+// hyphens/dashes with special Unicode characters. Only wrap text nodes; never
+// touch tag attributes or visible URLs. Long tokens remain wrappable to avoid overflow.
+function keepCompoundsTogether(html) {
+  return html.split(/(<[^>]*>)/).map((part, index) => index % 2 ? part : part.replace(
+    /https?:\/\/[^\s<>]+|[\p{L}\p{N}]+(?:[-–][\p{L}\p{N}]+)+/gu,
+    token => token.startsWith('http') || [...token].length > 48
+      ? token : `<span class="compound">${token}</span>`,
+  )).join('');
+}
+
+// Keep body text in ordinary text runs without inline font changes.
 // Escape all source text before interpreting the supported link markup.
 function inline(s) {
-  return String(s)
+  return keepCompoundsTogether(String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, '$1');
+    .replace(/\*\*([^*]+)\*\*/g, '$1'));
 }
 
 // ---------------------------------------------------------------- shared data
@@ -479,35 +490,39 @@ const ru = {
 const css = `
   *{box-sizing:border-box}
   @page{size:A4;margin:15mm}
-  body{margin:0;font-family:Arial,sans-serif;font-size:10.5pt;line-height:1.35;
+  body{margin:0;font-family:Arial,sans-serif;font-size:10.5pt;line-height:1.25;
     color:#000;font-kerning:none;font-variant-ligatures:none;
     font-feature-settings:"kern" 0,"liga" 0,"clig" 0;
     letter-spacing:normal;word-spacing:normal;hyphens:none;text-align:left}
   a{color:inherit;text-decoration:none}
   h1{font-size:18pt;margin:0 0 5pt}
-  h2{font-size:12pt;margin:13pt 0 6pt;break-after:avoid}
+  h2{font-size:12pt;margin:10pt 0 4pt;break-after:avoid}
   h3{font-size:11pt;margin:8pt 0 3pt;break-after:avoid}
-  p{margin:0 0 5pt;orphans:3;widows:3}
+  p{margin:0 0 4pt;orphans:3;widows:3}
   .role,.domains{margin-bottom:5pt}
   .contacts{margin:8pt 0}
   .contacts p{margin:0 0 2pt}
   .contact-email{white-space:nowrap}
-  .job{margin-bottom:12pt}
+  .job{margin-bottom:9pt}
   .job__heading{break-inside:avoid;break-after:avoid}
   .job__co{font-weight:bold;font-size:11pt;margin:0 0 3pt}
   .job__period,.job__unit,.job__role,.job__meta{margin:0 0 2pt}
-  .block{margin-top:7pt}
+  .block{margin-top:5pt}
   .block__label{font-weight:bold;margin:0 0 3pt;break-after:avoid}
   ul{list-style:none;padding:0;margin:0}
-  li{margin:0 0 4pt;break-inside:avoid;orphans:3;widows:3}
+  li{margin:0 0 3pt;break-inside:avoid;orphans:3;widows:3}
   .stack{margin-top:6pt;break-inside:avoid;break-before:avoid}
   .project{margin-top:8pt}
-  .edu__row,.cert,.award{break-inside:avoid;margin-bottom:8pt}
+  .edu__row,.cert,.award{break-inside:avoid;margin-bottom:6pt}
   .row__title,.row__date{display:block}
   .row__title{font-weight:bold}
   .row__sub,.row__text,.row__tags{margin-top:3pt}
-  .skill__row{margin-bottom:4pt;break-inside:avoid}
-  .brand{break-inside:avoid}
+  .skill__row{margin-bottom:3pt;break-inside:avoid}
+  /* Keep the heading with its paragraph, but allow links to continue on the next
+     page instead of moving the whole section and leaving a large empty area. */
+  .brand{break-inside:auto}
+  .brand p{break-inside:avoid}
+  .compound{white-space:nowrap}
   .brand__links p{margin:0 0 3pt}
 `;
 
