@@ -566,35 +566,39 @@ function groupedSkills(data) {
 const css = `
   *{box-sizing:border-box}
   @page{size:A4;margin:15mm}
-  body{margin:0;font-family:Arial,sans-serif;font-size:10.5pt;line-height:1.25;
+  body{margin:0;font-family:Arial,sans-serif;font-size:10.5pt;line-height:1.3;
     color:#000;font-kerning:none;font-variant-ligatures:none;
     font-feature-settings:"kern" 0,"liga" 0,"clig" 0;
     letter-spacing:normal;word-spacing:normal;hyphens:none;text-align:left}
   a{color:inherit;text-decoration:none}
-  h1{font-size:18pt;margin:0 0 5pt}
-  h2{font-size:12pt;margin:10pt 0 4pt;break-after:avoid}
-  h3{font-size:11pt;margin:8pt 0 3pt;break-after:avoid}
+  h1{font-size:22pt;margin:0 0 5pt}
+  h2{font-size:14pt;margin:15pt 0 7pt;break-after:avoid}
+  h3{font-size:10.5pt;margin:9pt 0 4pt;break-after:avoid}
   p{margin:0 0 4pt;orphans:3;widows:3}
-  .role,.domains{margin-bottom:3pt}
-  .contacts{margin:5pt 0}
+  .role{font-weight:bold;margin-bottom:4pt}
+  .domains{margin-bottom:4pt;color:#333}
+  .contacts{margin:6pt 0;font-size:10pt;color:#333}
   .contacts p{margin:0;line-height:1.15}
   .contact-email{white-space:nowrap}
-  .job{margin-bottom:9pt}
+  .job{margin-bottom:16pt}
   .job__heading{break-inside:avoid;break-after:avoid}
-  .job__co{font-weight:bold;font-size:11pt;margin:0 0 3pt}
-  .job__period,.job__unit,.job__role,.job__meta{margin:0 0 2pt}
-  .block{margin-top:7pt}
+  .job__co{font-weight:bold;font-size:13.5pt;line-height:1.15;margin:0 0 4pt}
+  .job__role{font-style:italic;margin:0 0 3pt}
+  .job__period,.job__unit,.job__meta{font-size:10pt;color:#444;margin:0 0 2pt}
+  .block{margin:9pt 0 0 8pt}
   .block--compact{break-inside:avoid}
-  .block__label{font-weight:bold;margin:0 0 3pt;break-after:avoid}
+  .block__label{font-size:10.5pt;font-weight:bold;margin:0 0 4pt;break-after:avoid}
   ul{list-style:none;padding:0;margin:0}
-  li{margin:0 0 4pt;break-inside:avoid;orphans:3;widows:3}
-  .stack{margin-top:6pt;break-inside:avoid;break-before:avoid}
-  .project{margin-top:8pt}
+  li{margin:0 0 4pt;padding-left:8pt;text-indent:-8pt;break-inside:avoid;orphans:3;widows:3}
+  .stack{font-size:10pt;line-height:1.3;color:#444;margin:8pt 0 0 8pt;break-inside:avoid;break-before:avoid}
+  .project{margin:9pt 0 0 8pt}
+  .project .stack{margin-left:0}
   .edu__row,.cert,.award{break-inside:avoid;margin-bottom:6pt}
   .row__title,.row__date{display:block}
   .row__title{font-weight:bold}
   .row__sub,.row__text,.row__tags{margin-top:3pt}
-  .skill__row{margin-bottom:3pt;break-inside:avoid}
+  .row__date,.row__sub,.row__tags{font-size:10pt;color:#444}
+  .skill__row{margin-bottom:6pt;break-inside:avoid}
   /* Keep the heading with its paragraph, but allow links to continue on the next
      page instead of moving the whole section and leaving a large empty area. */
   .brand{break-inside:auto}
