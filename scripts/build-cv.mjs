@@ -4,16 +4,16 @@
 // Key Achievements, Responsibilities and Technical Contributions. A "Key Learnings"
 // block was dropped — it added length without keywords an ATS can match.
 //
-// The layout is deliberately ATS-oriented: single column throughout, no absolutely
-// positioned text (it paints out of reading order in the PDF content stream), real
-// list markers, ligatures disabled, no justified text.
+// Plain, single-column layout: black Arial text, full-width dates and contacts,
+// literal list markers, visible contact URLs, no decorative layout or ligatures.
+// Text extraction still needs verification; no layout guarantees every ATS parser.
 // Rendered from a styled HTML template via the system Chrome in headless mode —
 // no Puppeteer/Chromium download. Run with: npm run cv
 //
 // Source of truth for the copy: ../resume/resume.md and ../resume/resume.ru.md.
 // When the résumé changes, update the data below and re-run this script.
 
-import { writeFileSync, mkdirSync, existsSync, mkdtempSync } from 'node:fs';
+import { writeFileSync, readFileSync, copyFileSync, mkdirSync, existsSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -38,25 +38,14 @@ function findChrome() {
   throw new Error('No Chrome/Chromium found. Set CHROME_BIN to a Chromium binary.');
 }
 
-// Hyphenated compounds (full-stack, event-driven, on-call) are keywords an ATS
-// matches whole. A line break at the hyphen splits them across two lines in the
-// PDF text layer, and parsers that join lines with a space lose the term. A
-// non-breaking hyphen (U+2011) would break matching just as badly, so pin the
-// word with nowrap instead and keep a plain ASCII hyphen in the text.
-// Applied outside tags only, so hyphens inside href="..." are left alone.
-function nowrapCompounds(html) {
-  return html.split(/(<[^>]*>)/).map((seg, i) => (i % 2 ? seg : seg.replace(
-    /\b[A-Za-z]{2,}(?:-[A-Za-z0-9]{1,})+\b/g,
-    (m) => (m.length <= 24 ? `<span class="nb">${m}</span>` : m),
-  ))).join('');
-}
-
-// --- tiny inline-markdown renderer: escapes HTML, then **bold** and [text](url) ---
+// Keep body text in ordinary text runs: no inline font changes or nowrap spans.
+// Escape all source text before interpreting the supported link markup.
 function inline(s) {
-  return nowrapCompounds(String(s)
+  return String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'));
+    .replace(/\*\*([^*]+)\*\*/g, '$1');
 }
 
 // ---------------------------------------------------------------- shared data
@@ -488,88 +477,64 @@ const ru = {
 
 // --------------------------------------------------------------------- styles
 const css = `
-  *{box-sizing:border-box;margin:0;padding:0}
-  @page{size:A4;margin:13mm 14mm 14mm}
-  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  body{font-family:"Helvetica Neue",Arial,"Segoe UI",Roboto,sans-serif;color:#1E293B;
-    font-size:10pt;line-height:1.42;font-feature-settings:"kern" 1;
-    font-variant-ligatures:none}
-  a{color:#0F766E;text-decoration:none}
-  strong{color:#0F172A;font-weight:700}
-  .header{border-bottom:2px solid #0D9488;padding-bottom:10px;margin-bottom:14px}
-  .name{font-size:23pt;font-weight:800;letter-spacing:-.4px;color:#0F172A;line-height:1.05}
-  .role{font-size:11pt;font-weight:600;color:#0D9488;margin-top:3px}
-  .domains{margin-top:7px;font-size:8.5pt;line-height:1.5;color:#0F766E}
-  .contacts{margin-top:8px;font-size:8.6pt;color:#475569;display:flex;flex-wrap:wrap;gap:4px 0}
-  .contacts span{white-space:nowrap}
-  /* Keep the email in one uniformly spaced text run, including its underscore. */
-  .contact-email{display:inline-block;white-space:nowrap;font-family:Arial,sans-serif;
-    font-kerning:none;font-feature-settings:"kern" 0;font-variant-ligatures:none}
-  .contacts .sep{margin:0 8px;color:#CBD5E1}
-  section{margin-top:13px}
-  h2{font-size:9.2pt;font-weight:800;text-transform:uppercase;letter-spacing:1.4px;color:#0D9488;
-    border-bottom:1px solid #E2E8F0;padding-bottom:3px;margin-bottom:7px;break-after:avoid}
-  p{margin-bottom:5px}
-  .about p:last-child{margin-bottom:0}
-  .chips{font-size:9pt;color:#0F766E;font-weight:600;line-height:1.5}
-  /* Allow long jobs to flow across pages; keep only headings and individual bullets together. */
-  .job{margin-bottom:11px}
+  *{box-sizing:border-box}
+  @page{size:A4;margin:15mm}
+  body{margin:0;font-family:Arial,sans-serif;font-size:10.5pt;line-height:1.35;
+    color:#000;font-kerning:none;font-variant-ligatures:none;
+    font-feature-settings:"kern" 0,"liga" 0,"clig" 0;
+    letter-spacing:normal;word-spacing:normal;hyphens:none;text-align:left}
+  a{color:inherit;text-decoration:none}
+  h1{font-size:18pt;margin:0 0 5pt}
+  h2{font-size:12pt;margin:13pt 0 6pt;break-after:avoid}
+  h3{font-size:11pt;margin:8pt 0 3pt;break-after:avoid}
+  p{margin:0 0 5pt;orphans:3;widows:3}
+  .role,.domains{margin-bottom:5pt}
+  .contacts{margin:8pt 0}
+  .contacts p{margin:0 0 2pt}
+  .contact-email{white-space:nowrap}
+  .job{margin-bottom:12pt}
   .job__heading{break-inside:avoid;break-after:avoid}
-  .job + .job{padding-top:10px;border-top:1px solid #F1F5F9}
-  .job__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .job__co{font-size:11.5pt;font-weight:800;color:#0F766E}
-  .job__co a{color:inherit}
-  .job__unit{font-weight:600;color:#0D9488;font-size:9.2pt;margin-top:1px}
-  .job__period{font-size:8.8pt;color:#475569;white-space:nowrap;font-weight:600}
-  .job__role{font-size:9.7pt;font-weight:600;color:#334155;margin-top:1px}
-  .job__meta{font-size:8.6pt;color:#64748B;margin-top:1px}
-  .block{margin-top:6px}
-  .block__label{font-size:8.8pt;font-weight:700;color:#475569;margin-bottom:3px;break-after:avoid}
-  ul{list-style-type:"\\2022  ";padding-left:11px}
-  li{margin-bottom:2.5px;padding-left:2px;break-inside:avoid}
-  li::marker{color:#14B8A6;font-size:.62em}
-  .project{margin-top:12px}
-  .project__title{font-size:10pt;margin:0 0 5px;break-after:avoid}
-  .stack{margin-top:6px;font-size:8.6pt;color:#64748B;font-style:italic;line-height:1.4}
-  .edu__row,.cert,.award{break-inside:avoid;margin-bottom:8px}
-  .row__top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-  .row__title{font-weight:700;color:#0F172A;font-size:10pt}
-  .row__date{font-size:8.8pt;color:#475569;white-space:nowrap;font-weight:600}
-  .row__sub{font-size:9pt;color:#475569;margin-top:1px}
-  .row__text{font-size:9pt;margin-top:3px}
-  .row__tags{font-size:8.3pt;color:#64748B;font-style:italic;margin-top:2px}
-  .skills__grid{display:block}
-  .skill__row{font-size:9pt;break-inside:avoid;margin-bottom:2px}
-  .skill__row b{color:#334155}
+  .job__co{font-weight:bold;font-size:11pt;margin:0 0 3pt}
+  .job__period,.job__unit,.job__role,.job__meta{margin:0 0 2pt}
+  .block{margin-top:7pt}
+  .block__label{font-weight:bold;margin:0 0 3pt;break-after:avoid}
+  ul{list-style:none;padding:0;margin:0}
+  li{margin:0 0 4pt;break-inside:avoid;orphans:3;widows:3}
+  .stack{margin-top:6pt;break-inside:avoid;break-before:avoid}
+  .project{margin-top:8pt}
+  .edu__row,.cert,.award{break-inside:avoid;margin-bottom:8pt}
+  .row__title,.row__date{display:block}
+  .row__title{font-weight:bold}
+  .row__sub,.row__text,.row__tags{margin-top:3pt}
+  .skill__row{margin-bottom:4pt;break-inside:avoid}
   .brand{break-inside:avoid}
-  .brand__links{font-size:9pt;margin-top:3px}
-  .nb{white-space:nowrap}
+  .brand__links p{margin:0 0 3pt}
 `;
 
 // --------------------------------------------------------------------- render
 function list(label, items) {
   if (!items || !items.length) return '';
   return `<div class="block"><div class="block__label">${label}</div><ul>${
-    items.map((i) => `<li>${inline(i)}</li>`).join('')}</ul></div>`;
+    items.map((i) => `<li>- ${inline(i)}</li>`).join('')}</ul></div>`;
 }
 
 function render(d) {
   const head = `
     <div class="header">
-      <div class="name">${inline(d.name)}</div>
-      <div class="role">${inline(d.roleLine)}</div>
-      <div class="domains">${inline(d.domains)}</div>
+      <h1>${inline(d.name)}</h1>
+      <div class="role">${inline(d.roleLine.replaceAll(' · ', '; '))}</div>
+      <div class="domains">${inline(d.domains.replaceAll(' · ', '; '))}</div>
       <div class="contacts">
-        <span><a href="${d.website.href}">${d.website.label}</a></span><span class="sep">·</span>
-        <span><a href="${d.phone.href}">${d.phone.label}</a></span><span class="sep">·</span>
-        <span><a class="contact-email" href="mailto:${d.email}">${d.email}</a></span><span class="sep">·</span>
-        <span><a href="${d.linkedin.href}">${d.linkedin.label}</a></span><span class="sep">·</span>
-        <span><a href="${d.github.href}">${d.github.label}</a></span><span class="sep">·</span>
-        <span>${d.timezone}</span>
+        <p>${d.lang === 'ru' ? 'Сайт' : 'Website'}: <a href="${d.website.href}">${inline(d.website.href)}</a></p>
+        <p>${d.lang === 'ru' ? 'Телефон' : 'Phone'}: ${inline(d.phone.label)}</p>
+        <p class="contact-email">Email: ${inline(d.email)}</p>
+        <p>LinkedIn: <a href="${d.linkedin.href}">${inline(d.linkedin.href)}</a></p>
+        <p>GitHub: <a href="${d.github.href}">${inline(d.github.href)}</a></p>
+        <p>${d.lang === 'ru' ? 'Часовой пояс' : 'Time zone'}: ${inline(d.timezone)}</p>
       </div>
     </div>`;
 
-  const about = `<section class="about"><h2>${d.L.about}</h2>${
+  const about = `<section class="about"><h2>${d.lang === 'en' ? 'Professional Summary' : d.L.about}</h2>${
     d.about.map((p) => `<p>${inline(p)}</p>`).join('')}</section>`;
 
   // Comma-separated, not visual chips: a flex row of pills leaves no delimiter
@@ -577,33 +542,31 @@ function render(d) {
   const top = `<section><h2>${d.L.topSkills}</h2><div class="chips">${
     d.topSkills.map((s) => inline(s)).join(', ')}</div></section>`;
 
-  const exp = `<section><h2>${d.L.experience}</h2>${d.experience.map((j) => `
+  const exp = `<section><h2>${d.lang === 'en' ? 'Work Experience' : d.L.experience}</h2>${d.experience.map((j) => `
     <div class="job">
       <div class="job__heading">
-      <div class="job__top">
-        <div class="job__co">${j.href ? `<a href="${j.href}">${inline(j.company)}</a>` : inline(j.company)}</div>
-        <div class="job__period">${inline(j.period)}</div>
-      </div>
-      ${j.unit ? `<div class="job__unit">${inline(j.unit)}</div>` : ''}
+      <h3 class="job__co">${j.href ? `<a href="${j.href}">${inline(j.company)}</a>` : inline(j.company)}</h3>
       <div class="job__role">${inline(j.role)}</div>
-      <div class="job__meta">${inline(j.location)}${j.team ? ` · ${d.L.team}: ${inline(j.team)}` : ''}</div>
+      <div class="job__period">${inline(j.period.replaceAll(' — ', ' - '))}</div>
+      ${j.unit ? `<div class="job__unit">${inline(j.unit.replaceAll(' · ', '; '))}</div>` : ''}
+      <div class="job__meta">${inline(j.location.replaceAll(' — ', '; ').replaceAll(' · ', '; '))}${j.team ? `; ${d.L.team}: ${inline(j.team)}` : ''}</div>
       </div>
       ${j.summary ? `<p>${inline(j.summary)}</p>` : ''}
       ${(j.projects || []).map((project) => `<div class="project">
         <h3 class="project__title">${inline(project.title)}</h3>
-        <ul>${project.details.map((detail) => `<li>${inline(detail)}</li>`).join('')}</ul>
-        <div class="stack"><b>${d.L.stack}:</b> ${project.skills.map(inline).join(', ')}</div>
+        <ul>${project.details.map((detail) => `<li>- ${inline(detail)}</li>`).join('')}</ul>
+        <div class="stack">${d.L.stack}: ${project.skills.map(inline).join(', ')}</div>
       </div>`).join('')}
       ${list(d.L.achievements, j.achievements)}
       ${list(d.L.responsibilities, [...j.responsibilities, ...j.contributions])}
-      ${j.stack ? `<div class="stack"><b>${d.L.stack}:</b> ${inline(j.stack)}</div>` : ''}
+      ${j.stack ? `<div class="stack">${d.L.stack}: ${inline(j.stack)}</div>` : ''}
     </div>`).join('')}</section>`;
 
   const edu = `<section><h2>${d.L.education}</h2>
     <div class="edu__row">
       <div class="row__top"><span class="row__title">${inline(d.education.degree)}</span>
-        <span class="row__date">${inline(d.education.period)}</span></div>
-      <div class="row__sub">${inline(d.education.school)} · ${inline(d.education.location)}</div>
+        <span class="row__date">${inline(d.education.period.replaceAll(' — ', ' - '))}</span></div>
+      <div class="row__sub">${inline(d.education.school)}; ${inline(d.education.location)}</div>
     </div></section>`;
 
   const certs = `<section><h2>${d.L.certs}</h2>${d.certs.map((c) => `
@@ -615,17 +578,17 @@ function render(d) {
     </div>`).join('')}</section>`;
 
   const skills = `<section><h2>${d.L.skills}</h2><div class="skills__grid">${
-    d.skills.map((s) => `<div class="skill__row"><b>${inline(s.label)}:</b> ${inline(s.items)}</div>`).join('')}</div></section>`;
+    d.skills.map((s) => `<div class="skill__row">${inline(s.label)}: ${inline(s.items)}</div>`).join('')}</div></section>`;
 
   const awards = `<section><h2>${d.L.awards}</h2>${d.awards.map((a) => `
     <div class="award">
       <div class="row__top"><span class="row__title">${inline(a.title)}</span>
-        <span class="row__date">${inline(a.date)} · ${inline(a.org)}</span></div>
+        <span class="row__date">${inline(a.date)}; ${inline(a.org)}</span></div>
       <div class="row__text">${inline(a.text)}</div>
     </div>`).join('')}</section>`;
 
   const brand = `<section class="brand"><h2>${d.L.brand}</h2><p>${inline(d.brand.text)}</p>
-    <div class="brand__links">${d.brand.links.map((l) => `<a href="${l.href}">${inline(l.label)}</a>`).join(' · ')}</div></section>`;
+    <div class="brand__links">${d.brand.links.map((l) => `<p>${inline(l.label)}: <a href="${l.href}">${inline(l.href)}</a></p>`).join('')}</div></section>`;
 
   return `<!doctype html><html lang="${d.lang}"><head><meta charset="utf-8"><title>${inline(d.name)} — CV</title>
     <style>${css}</style></head><body>
@@ -634,23 +597,41 @@ function render(d) {
 }
 
 // ----------------------------------------------------------------------- main
-const chrome = findChrome();
-mkdirSync(outDir, { recursive: true });
+// Render both languages before invoking Chrome, and only publish after both PDFs
+// have been generated. A browser failure must not leave a mixed-language release.
 const work = mkdtempSync(join(tmpdir(), 'cv-'));
-
 const targets = [
   { data: en, html: 'cv-en.html', pdf: 'Nikita-Rykhlov-CV-EN.pdf' },
   { data: ru, html: 'cv-ru.html', pdf: 'Nikita-Rykhlov-CV-RU.pdf' },
 ];
+for (const t of targets) writeFileSync(join(work, t.html), render(t.data), 'utf8');
+console.log(`HTML previews: ${work}`);
 
-for (const t of targets) {
-  const htmlPath = join(work, t.html);
-  const pdfPath = join(outDir, t.pdf);
-  writeFileSync(htmlPath, render(t.data), 'utf8');
-  execFileSync(chrome, [
-    '--headless=new', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer',
-    `--print-to-pdf=${pdfPath}`, pathToFileURL(htmlPath).href,
-  ], { stdio: 'ignore' });
-  console.log(`✓ ${t.pdf}`);
+if (!process.argv.includes('--html-only')) {
+  const chrome = findChrome();
+  try {
+    for (const t of targets) {
+      const pdfPath = join(work, t.pdf);
+      execFileSync(chrome, [
+        '--headless=new', '--disable-gpu', '--no-sandbox', '--no-pdf-header-footer',
+        '--export-tagged-pdf',
+        `--print-to-pdf=${pdfPath}`, pathToFileURL(join(work, t.html)).href,
+      ], { stdio: 'pipe' });
+      const pdf = readFileSync(pdfPath);
+      if (pdf.length < 1000 || pdf.subarray(0, 5).toString() !== '%PDF-') {
+        throw new Error(`Invalid PDF output: ${t.pdf}`);
+      }
+    }
+  } catch (error) {
+    console.error(`PDF generation failed (${error.signal || error.message}). Existing PDFs were not replaced.`);
+    process.exitCode = 1;
+  }
+  if (!process.exitCode) {
+    mkdirSync(outDir, { recursive: true });
+    for (const t of targets) {
+      copyFileSync(join(work, t.pdf), join(outDir, t.pdf));
+      console.log(`✓ ${t.pdf}`);
+    }
+    console.log(`\nCV PDFs written to ${outDir}`);
+  }
 }
-console.log(`\nCV PDFs written to ${outDir}`);

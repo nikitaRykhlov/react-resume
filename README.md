@@ -38,7 +38,7 @@ It's a lightweight, backend-free solution built using only frontend technologies
 ## 📄 Downloadable CV
 
 The site offers a one-click **Download CV** (EN/RU, matching the selected language).
-The PDFs live in `public/cv/` and are generated from a styled HTML template via the
+The PDFs live in `public/cv/` and are generated from a plain, single-column HTML template via the
 system Chrome in headless mode — no Puppeteer/Chromium download needed.
 
 ```bash
@@ -48,6 +48,18 @@ npm run cv   # regenerates public/cv/Nikita-Rykhlov-CV-{EN,RU}.pdf
 Edit the résumé copy in `scripts/build-cv.mjs` (source of truth: the full
 `resume.md` / `resume.ru.md`) and re-run the command. Override the browser with
 `CHROME_BIN=/path/to/chrome npm run cv` if Chrome isn't auto-detected.
+
+The PDF uses black Arial text, full-width dates, one contact per line, visible
+contact URLs and literal list markers. No columns, decorative rules or inline
+emphasis are used. This reduces parsing risks but cannot guarantee compatibility
+with every ATS. Verify text extraction and page breaks after generating both PDFs.
+Both PDFs are generated and checked before replacing the downloadable files; a
+browser failure leaves the existing files untouched.
+
+For HTML previews without launching a browser, run `npm run cv -- --html-only`.
+The command prints the temporary directory containing both previews; it does not
+update the downloadable PDFs.
+
 
 ---
 
