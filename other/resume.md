@@ -42,43 +42,34 @@ The rest of the skills can be found in [this section](#skills).
 
 #### **Key Achievements**
 
-- Increased advertising coverage across product screens from **24.3% to 88.1%** by building a universal blender that merges items/merchants from multiple sources (monetization, organic) into a single ranked feed.
-- Accelerated update delivery to users from **13–16 hours to 2 hours** (an **~87% reduction**) by decoupling pipeline stages and building a dedicated orchestrator.
-- Raised successful delivery-process runs from **73.12% to 95.6%** by adding dynamic validation rules and dry-run validation to the process.
-- Cut incident detection time from **30–60 minutes to 1–15 minutes** with a purpose-built process- and system-state monitoring tool.
-- Reduced new ML-experiment setup time by **~71%** by enabling dynamic loading of embeddings and CTR-model versions from GCS without code releases.
-- Lowered embedding update cost by **~63%** through incremental user-embedding refresh, replacing full reindexing.
-- Enabled product launch in a new country by migrating the Elasticsearch cluster to geo-sharding: per-shard country-based filtering cut average search latency by **~38%** and documents scanned per query by **~55%**, while maintaining **99.95%** cluster availability throughout the migration.
+- Built a universal blender combining organic and advertising items/merchants into a ranked feed, with template-based source mixing, cross-window deduplication and caching for faster responses. Increased advertising coverage across product screens from **24.3% to 88.1%**.
+- Accelerated catalog update delivery to users from **13–16 hours to 2 hours** (an **~87% reduction**) by decoupling pipeline stages and building a dedicated delivery orchestrator.
+- Raised successful delivery-process runs from **73.12% to 95.6%** by adding dynamic validation rules and dry-run validation.
+- Built a process- and system-state monitoring tool, cutting incident detection time from **30–60 minutes to 1–15 minutes**.
+- Partnered with the ML team to implement dynamic, contract-based loading of product, user and merchant embeddings, plus loading and indexing of multiple CTR-model versions from GCS. Enabled comparison and switching within experiments without code releases, reducing new ML-experiment setup time by **~71%**.
+- Implemented incremental user-embedding refresh instead of full reindexing, lowering embedding update cost by **~63%**.
+- Country-based filtering per shard reduced average search latency by **~38%** and documents scanned per query by **~55%**, while maintaining **99.95%** Elasticsearch cluster availability throughout the migration.
 
 #### **Responsibilities**
 
-- Acted as Feature/Tech Lead across multiple initiatives: owned solution architecture, feature delivery control and hands-on development end to end.
-- Designed and built the search and recommendation engines, including merchant suggest improvements and result limiting.
-- Led the Elasticsearch cluster migration for a new-country market entry: requirements gathering, country-specific data filtering, functional and load testing, HA/failover validation and recovery-scenario documentation.
-- Worked in tight coordination with the ML team on artifacts and data stored in GCS.
-- Handled on-call rotations, authored incident documentation and postmortems in English, and mentored colleagues (including writing performance reviews).
+- Acted as Feature/Tech Lead across initiatives, owning solution architecture, delivery and hands-on development. For the catalog pipeline redesign, managed a project team of two other backend engineers and QA, agreed timelines, managed scope and coordinated implementation.
+- Designed and developed search and recommendation engines, including merchant suggest improvements and result limiting.
+- Led the Elasticsearch geo-sharding migration for a new-country launch: requirements gathering, functional and load testing, HA/failover validation and recovery-scenario documentation.
+- Handled on-call rotations, authored incident documentation and postmortems in English, and mentored colleagues, including writing performance reviews.
 
 #### **Technical Contributions**
 
-- Built a universal source blender with template-based source mixing, cross-window deduplication and caching for faster responses.
-- Implemented dynamic, contract-based loading of embeddings for products, users and merchants, plus incremental user-embedding updates.
-- Added loading and indexing of multiple CTR-model versions from GCS, enabling side-by-side comparison and switching within experiments without redeploys.
-- Delivered a centralized configuration system tunable per A/B experiment group for rapid hypothesis testing.
+- Personally built a React UI for catalog pipeline management and debugging.
+- Delivered centralized configuration per A/B experiment group with a versioned management API, enabling other product teams to independently change their search, catalog and recommendation surfaces through experiments.
 - Rebuilt the category tree as a facet-based structure with counters and facet logic.
 - Diagnosed an Elasticsearch performance bottleneck in JSON deserialization within the ES client and evaluated a custom marshaller.
-- Developed a delivery orchestrator and a state-tracking tool for observability.
-- Adopted AI-assisted development tooling (Cursor, Claude Code, GitHub Spec Kit, OpenCode, MCP) to speed up prototyping, spec-driven workflows and delivery.
-
-#### **Key Learnings**
-
-- Deepened expertise in large-scale search, ranking, and recommendation systems on Elasticsearch.
-- Strengthened collaboration patterns between backend and ML teams around shared GCS artifacts.
-- Learned to design for experimentation, decoupling configuration and ML artifacts from release cycles.
-- Reinforced the value of observability and validation in reducing operational risk.
+- Stabilized Elasticsearch indexing during Pub/Sub update spikes by introducing backpressure and switching consumption from push to pull.
+- Authored Apache Airflow DAGs for BigQuery-to-GCS delivery and implemented application-side ingestion from GCS into Elasticsearch/PostgreSQL.
+- Used Cursor, Claude Code, GitHub Spec Kit, OpenCode and MCP for prototyping, spec-driven development and delivery. Built custom Skills and MCP integrations to provide agents with team conventions and search-service/API context.
 
 **Team Size:** 7 people
 
-*Microservices, Golang, Python, Apache Airflow, Mermaid, Elasticsearch, PostgreSQL, GCP, GCS, Pub/Sub, Redis, Kubernetes, Scalability, Software Architecture, REST API, gRPC, DDD, High Availability, Distributed Systems, Observability, Datadog, OpenTelemetry, TDD, GitLab, Jira*
+*Microservices, Golang, Python, React, Apache Airflow, Mermaid, Elasticsearch, PostgreSQL, GCP, BigQuery, GCS, Pub/Sub, Redis, Kubernetes, Scalability, Software Architecture, REST API, gRPC, DDD, High Availability, Distributed Systems, Observability, Datadog, OpenTelemetry, TDD, GitLab, Jira*
 
 ### <ins>[Kuper](https://www.linkedin.com/company/kuper-ru/)</ins> — B2B · Growth & Engagement
 

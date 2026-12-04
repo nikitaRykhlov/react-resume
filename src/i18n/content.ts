@@ -92,7 +92,7 @@ export const socials: Social[] = [
   { href: 'https://x.com/NikitaRykhlov', label: 'X', icon: 'x' },
 ];
 
-const tabbySkills = ['Golang', 'Mermaid', 'Python', 'Apache Airflow', 'Elasticsearch', 'Microservices', 'PostgreSQL', 'GCP', 'GCS', 'Pub/Sub', 'Redis', 'Kubernetes', 'Software Architecture', 'REST API', 'gRPC', 'DDD', 'High Availability', 'Distributed Systems', 'Datadog', 'OpenTelemetry', 'TDD'];
+const tabbySkills = ['Golang', 'Mermaid', 'Python', 'React', 'BigQuery', 'Apache Airflow', 'Elasticsearch', 'Microservices', 'PostgreSQL', 'GCP', 'GCS', 'Pub/Sub', 'Redis', 'Kubernetes', 'Software Architecture', 'REST API', 'gRPC', 'DDD', 'High Availability', 'Distributed Systems', 'Datadog', 'OpenTelemetry', 'TDD'];
 const kuperSkills = ['Microservices', 'PostgreSQL', 'Kubernetes', 'S3', 'Redis', 'Kafka', 'Scalability', 'Software Architecture', 'REST API', 'gRPC', 'DDD', 'Golang', 'High Availability', 'Distributed Systems', 'Grafana', 'VictoriaMetrics', 'Kibana', 'Jaeger', 'Sentry', 'OpenTelemetry', 'TDD', 'GitLab'];
 const elmaSkills = ['Golang', 'MongoDB', 'Kubernetes', 'Angular', 'Distributed Systems', 'High Availability', 'Scalability', 'Microservices', 'REST API', 'S3', 'Redis', 'Grafana', 'Prometheus', 'Loki', 'Jaeger', 'TDD', 'GitLab'];
 const rbsSkills = ['Golang', 'Node.js', 'REST API', 'gRPC', 'Jenkins', 'MySQL', 'UML', 'BPMN', 'WebSockets', 'React.js', 'Docker', 'PHP', 'Prometheus', 'Grafana', 'Graylog', 'Jaeger', 'Full Stack'];
@@ -139,10 +139,22 @@ const en: Content = {
           { value: '99.95%', text: 'Elasticsearch cluster availability maintained throughout the migration' },
         ],
         details: [
-          'Acted as Feature/Tech Lead across initiatives — owned architecture, delivery and hands-on development end to end.',
-          'Designed and built the search and recommendation engines, including merchant suggest and result limiting.',
-          'Led the Elasticsearch geo-sharding migration for a new market, with HA/failover validation and recovery docs.',
-          'Built a per-A/B-group config system and dynamic loading of ML embeddings and CTR models from GCS without releases.',
+          "Acted as Feature/Tech Lead across initiatives, owning solution architecture, delivery and hands-on development. For the catalog pipeline redesign, managed a project team of two other backend engineers and QA, agreed timelines, managed scope and coordinated implementation.",
+          "Designed and developed search and recommendation engines, including merchant suggest improvements and result limiting.",
+          "Led the Elasticsearch geo-sharding migration for a new-country launch: requirements gathering, functional and load testing, HA/failover validation and recovery-scenario documentation. Country-based filtering per shard reduced documents scanned per query by ~55%.",
+          "Handled on-call rotations, authored incident documentation and postmortems in English, and mentored colleagues, including writing performance reviews.",
+          "Personally built a React UI for catalog pipeline management and debugging.",
+          "Delivered centralized configuration per A/B experiment group with a versioned management API, enabling other product teams to independently change their search, catalog and recommendation surfaces through experiments.",
+          "Rebuilt the category tree as a facet-based structure with counters and facet logic.",
+          "Diagnosed an Elasticsearch performance bottleneck in JSON deserialization within the ES client and evaluated a custom marshaller.",
+          "Stabilized Elasticsearch indexing during Pub/Sub update spikes by introducing backpressure and switching consumption from push to pull.",
+          "Authored Apache Airflow DAGs for BigQuery-to-GCS delivery and implemented application-side ingestion from GCS into Elasticsearch/PostgreSQL.",
+          "Used Cursor, Claude Code, GitHub Spec Kit, OpenCode and MCP for prototyping, spec-driven development and delivery. Built custom Skills and MCP integrations to provide agents with team conventions and search-service/API context.",
+          "Implemented template-based blending of organic and advertising items/merchants, cross-window deduplication and caching for faster responses.",
+          "Raised successful delivery-process runs from 73.12% to 95.6% by adding dynamic validation rules and dry-run validation.",
+          "Built a process- and system-state monitoring tool, cutting incident detection time from 30–60 minutes to 1–15 minutes.",
+          "Partnered with the ML team to implement dynamic, contract-based loading of product, user and merchant embeddings, plus loading and indexing of multiple CTR-model versions from GCS. Enabled comparison and switching within experiments without code releases, reducing new ML-experiment setup time by ~71%.",
+          "Implemented incremental user-embedding refresh instead of full reindexing, lowering embedding update cost by ~63%.",
         ], skills: tabbySkills,
       },
       {
@@ -326,10 +338,22 @@ const ru: Content = {
           { value: '99.95%', text: 'доступность кластера Elasticsearch в ходе всей миграции' },
         ],
         details: [
-          'Был Feature/Tech Lead в нескольких инициативах — отвечал за архитектуру, доставку и непосредственную разработку.',
-          'Спроектировал и построил движки поиска и рекомендаций, включая саджест мерчантов и лимитирование результатов.',
-          'Руководил миграцией Elasticsearch на geo-sharding для нового рынка с проверкой HA/отказоустойчивости.',
-          'Сделал конфиги per-A/B-группу и динамическую загрузку ML-эмбеддингов и CTR-моделей из GCS без релизов.',
+          "Выступал Feature/Tech Lead в нескольких инициативах, отвечая за архитектуру, доставку и личную разработку. В проекте переработки каталожного пайплайна управлял работой двух других backend-инженеров и QA, согласовывал сроки, управлял скоупом и координировал реализацию.",
+          "Проектировал и разрабатывал движки поиска и рекомендаций, включая улучшение подсказок мерчантов и ограничение результатов.",
+          "Руководил миграцией Elasticsearch на geo-sharding для запуска продукта в новой стране: сбор требований, функциональные и нагрузочные проверки, проверка HA/отказоустойчивости и документирование сценариев восстановления. Пошардовая фильтрация по странам сократила число сканируемых документов на запрос на ~55%.",
+          "Участвовал в on-call дежурствах, писал документацию инцидентов и постмортемы на английском, менторил коллег, в том числе писал performance review.",
+          "Лично разработал React-интерфейс управления каталожным пайплайном и его отладки.",
+          "Разработал централизованную конфигурацию по A/B-группам с версионируемым API управления, позволив другим продуктовым командам самостоятельно менять конфигурации поиска, каталога и рекомендаций через эксперименты.",
+          "Перестроил дерево категорий в фасетную структуру со счётчиками и фасетной логикой.",
+          "Диагностировал узкое место производительности Elasticsearch в десериализации JSON внутри ES-клиента и оценил вариант с собственным marshaller.",
+          "Стабилизировал индексацию Elasticsearch при всплесках обновлений из Pub/Sub, внедрив backpressure и переведя потребление с push- на pull-модель.",
+          "Описывал DAG в Apache Airflow для доставки данных из BigQuery в GCS и реализовал загрузку данных приложением из GCS в Elasticsearch/PostgreSQL.",
+          "Использовал Cursor, Claude Code, GitHub Spec Kit, OpenCode и MCP для прототипирования, spec-driven разработки и доставки. Создавал собственные Skills и MCP-интеграции, передающие агентам соглашения команды и контекст поискового сервиса/API.",
+          "Реализовал шаблонное смешивание органических и рекламных товаров/мерчантов, устранение повторов между окнами выдачи и кэширование для быстрого ответа.",
+          "Увеличил долю успешных запусков процесса доставки с 73.12% до 95.6%, добавив динамические правила валидации и dry-run проверки.",
+          "Разработал инструмент мониторинга состояния процессов и системы, сократив время обнаружения инцидентов с 30–60 минут до 1–15 минут.",
+          "Совместно с ML-командой реализовал динамическую загрузку по контракту эмбеддингов товаров, пользователей и мерчантов, а также загрузку и индексацию нескольких версий CTR-моделей из GCS. Это позволило сравнивать и переключать версии в экспериментах без релизов кода и сократило время подготовки нового ML-эксперимента на ~71%.",
+          "Реализовал инкрементальное обновление пользовательских эмбеддингов вместо полного переиндексирования, снизив стоимость обновления на ~63%.",
         ], skills: tabbySkills,
       },
       {
