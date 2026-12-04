@@ -645,7 +645,7 @@ function render(d) {
   const exp = `<section><h2>${d.lang === 'en' ? 'Work Experience' : d.L.experience}</h2>${d.experience.map((j) => `
     <div class="job">
       <div class="job__heading">
-      <h3 class="job__co">${d.lang === 'ru' ? 'Компания' : 'Company'}: ${j.href ? `<a href="${j.href}">${inline(j.company)}</a>` : inline(j.company)}</h3>
+      <h3 class="job__co">${j.href ? `<a href="${j.href}">${inline(j.company)}</a>` : inline(j.company)}</h3>
       <div class="job__role">${inline(j.role)}</div>
       <div class="job__period">${inline(j.period.replaceAll(' — ', ' - '))}</div>
       ${j.unit ? `<div class="job__unit">${inline(j.unit.replaceAll(' · ', '; '))}</div>` : ''}
