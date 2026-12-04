@@ -81,26 +81,21 @@ The rest of the skills can be found in [this section](#skills).
 
 #### **Key Achievements**
 
-- Reduced deployment times by **34.5%** by extracting B2B logic into microservices using Golang, PostgreSQL and Kafka.
-- Increased B2B sales volume by **427%** within six months by launching a scalable wholesale orders platform with Redis and S3.
-- Improved client retention by **21.8%** through a loyalty program with tiered rewards and personalized offers.
-- Decreased bug rates by **20.4%** by decoupling B2C/B2B workflows, enhancing system modularity.
-- Maintained **99.9% uptime** via Kubernetes orchestration and proactive monitoring.
+- Extracted B2B logic from a Ruby/Rails monolith into Golang microservices with PostgreSQL and Kafka, applying Event Storming and Domain-Driven Design (DDD). Reduced deployment times by **34.5%** and bug rates by **20.4%** by decoupling B2C/B2B workflows and improving modularity.
+- Delivered an admin workflow for creating wholesale orders on behalf of B2B customers, using Redis caching and S3 storage, contributing to **427%** B2B sales growth within six months.
+- Built a loyalty program with tiered rewards, personalized offers and gRPC inter-service communication, improving client retention by **21.8%**.
+- Maintained **99.9% uptime** through Kubernetes container orchestration, fault tolerance and proactive monitoring.
 
 #### **Responsibilities**
 
-- Extracted B2B logic from the monolith into microservices, applying Domain-Driven Design (DDD) principles for scalability.
-- Designed and built a wholesale orders platform, integrating Redis for caching and S3 for storage.
-- Developed a loyalty program with gRPC for inter-service communication and high availability.
-- Led efforts to separate B2C/B2B scenarios, streamlining business processes.
-- Conducted technical interviews, onboarded 5 specialists and ensured SLAs through on-call support.
+- Acted as feature lead for assisted B2B ordering: gathered requirements and developed a workflow with custom wholesale prices and mandatory supervisor approval through the Jira API, replacing managers logging into customer accounts.
+- Conducted technical interviews, onboarded 5 specialists and supported SLAs through on-call rotations.
 
 #### **Technical Contributions**
 
-- Implemented event-driven architectures using Kafka for real-time communication.
-- Utilized Kubernetes for container orchestration and fault tolerance.
-- Applied Test-Driven Development (TDD) practices to ensure code quality.
-- Managed CI/CD pipelines with GitLab and tracked tasks in Jira.
+- Implemented event-driven communication using Kafka.
+- Applied Test-Driven Development (TDD) to maintain code quality.
+- Managed GitLab CI/CD pipelines and tracked tasks in Jira.
 
 #### **Key Learnings**
 
@@ -113,7 +108,7 @@ The rest of the skills can be found in [this section](#skills).
 
 *Microservices, PostgreSQL, Kubernetes, S3, Redis, Kafka, Scalability, Software Architecture, REST API, gRPC, DDD, Golang, High Availability, Distributed Systems, Observability, Grafana, VictoriaMetrics, Kibana, Jaeger, Sentry, OpenTelemetry, TDD, GitLab, Jira*
 
-### <ins>[ELMA365](https://www.linkedin.com/company/elmabpm/)</ins> — Document Management
+### <ins>[ELMA365](https://www.linkedin.com/company/elmabpm/)</ins> — Workflow Automation · Low-code Platform
 
 **Senior Full Stack Developer**
 
@@ -123,26 +118,21 @@ The rest of the skills can be found in [this section](#skills).
 
 #### **Key Achievements**
 
-- Reduced document generation time by **25.5%**, improving operational efficiency.
-- Achieved **97% test coverage**, reducing runtime errors and enhancing stability.
-- Enabled seamless scalability to handle growing workloads with high availability.
-- Delivered an intuitive Angular-based UI, praised for responsiveness and usability.
-- Automated document management processes, addressing critical business needs.
+- Identified backend bottlenecks and optimized document generation, reducing processing time by **25.5%** and improving operational efficiency.
+- Achieved **97% test coverage** using TDD with unit, integration and end-to-end tests, reducing runtime errors, improving stability and maintainability, and limiting technical debt.
+- Delivered responsive Angular interfaces integrated with the backend: a low-code process-editor block for document generation and a client component for retrieving and viewing results, improving document-workflow usability.
 
 #### **Responsibilities**
 
-- Developed document generation and templating capabilities within a low-code business process automation platform using Golang, Angular and microservices.
-- Optimized workflows by identifying bottlenecks and implementing performance improvements.
-- Ensured code quality through TDD, covering unit, integration and end-to-end tests.
-- Developed a user-friendly UI/UX with smooth backend integration for optimal interactions.
-- Mentored junior developers, conducted code reviews and promoted best practices.
+- Developed a low-code business process automation platform across Golang backend and Angular frontend using microservices; document generation and templating were one of the projects.
+- Implemented backend document-templating functionality for plaintext, DOCX and XLSX. Helped select the template syntax using user feedback and the architecture separating Go parameter handling from C# document generation for Microsoft ecosystem integration.
+- Mentored junior developers, conducted code reviews and shared engineering practices.
 
 #### **Technical Contributions**
 
-- Implemented Kubernetes for container orchestration, ensuring fault tolerance and scalability.
-- Integrated Redis for caching and S3 for storage, boosting system performance.
-- Applied TDD principles to minimize technical debt and ensure maintainability.
-- Used GitLab for CI/CD pipelines, streamlining development and deployment.
+- Used Kubernetes for container orchestration, fault tolerance, high availability and scaling as workloads grew.
+- Integrated Redis caching and S3 storage to improve application performance.
+- Used GitLab CI/CD to streamline development and deployment.
 
 #### **Key Learnings**
 
@@ -166,27 +156,16 @@ The rest of the skills can be found in [this section](#skills).
 
 #### **Key Achievements**
 
-- Developed an SDK for microcomponent management, enabling seamless integration into robotics projects.
-- Built a remote control system using Golang, WebSockets and React.js, improving device management efficiency.
-- Simplified deployment with Docker, reducing maintenance complexity.
-- Contributed to the [SPECTR Traffic Rules](https://spectr-pdd.ru/) system, enhancing its usability for teaching traffic rules.
-- Optimized [RepkaPi](https://repka-pi.ru/) setup by testing OS options and selecting optimal software.
-
-#### **Responsibilities**
-
-- Designed and implemented an SDK for microcomponents using Golang and gRPC.
-- Developed the server-side RC system with Golang, WebSockets and Docker for scalability.
-- Built the client-side RC interface with React.js, ensuring intuitive user interactions.
-- Tested operating systems and configured software for the RepkaPi single-board computer.
-- Contributed to the SPECTR Traffic Rules system, handling database design and logic with PHP and MySQL.
+- Designed and built a microcomponent-management SDK from scratch using Golang and gRPC for robotics integration, with cgo for hardware interaction.
+- Built a remote-control system from scratch: Golang backend, React.js client interface and WebSockets for real-time device control, improving device management and usability.
+- Used Docker to simplify deployment and scaling of the remote-control system and reduce maintenance complexity.
+- Contributed database design and application logic in PHP and MySQL to the [SPECTR Traffic Rules](https://spectr-pdd.ru/) system, improving usability for traffic-rules education.
+- Tested operating-system options and configured software for the [RepkaPi](https://repka-pi.ru/) single-board computer, improving its setup.
 
 #### **Technical Contributions**
 
-- Integrated gRPC for efficient communication between components.
-- Used Docker to streamline deployment and scaling processes.
-- Applied WebSockets for real-time device control in the RC system.
-- Utilized Jenkins for CI/CD pipelines, ensuring smooth workflows.
-- Modeled architecture with UML and BPMN for clarity and alignment.
+- Used Jenkins for CI/CD pipelines.
+- Modeled architecture with UML and BPMN to support clarity and team alignment.
 
 #### **Key Learnings**
 
@@ -336,7 +315,7 @@ Golang, Software Development, Programming Languages
 
 *Issued by Kuper*
 
-Achieved a 427% increase in B2B sales volume within six months by launching a scalable wholesale orders platform powered by Redis and S3. The platform's robust architecture and caching mechanisms enabled seamless handling of high transaction volumes.
+Contributed to 427% B2B sales growth within six months by delivering an admin workflow for assisted wholesale ordering, using Redis and S3. The workflow used scalable architecture and caching to handle high transaction volumes.
 
 **Code Quality Champion Award**
 
